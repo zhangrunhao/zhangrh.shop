@@ -29,6 +29,7 @@
 
 历史验证只对应记录中的日期；迁移文档不表示重新验收。以下记录由本仓库作为唯一权威来源：
 
+- [GlitchTip 升级与验证](./archive/2026-11/2026-11-24-glitchtip-upgrade.md)
 - [ShotMarker 埋点网站发布](./archive/2026-10/2026-10-27-analytics-release-plan.md)
 - [ShotMarker 埋点增强与验证](./archive/2026-10/2026-10-27-analytics-steps-plan.md)
 - [CardGame 路由前置验证](./archive/2026-07/2026-07-29-cardgame-portfolio-routing.md)

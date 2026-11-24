@@ -52,6 +52,7 @@ Track 的容器内读取路径见 [Backend](./backend.md)，文件模型和查�
 
 ## 外部状态（带日期事实）
 
+- 2026-11-24，GlitchTip 升级至 6.2.6，公网健康检查与登录页均返回 HTTP 200。Timeline 事件抽查和 ShotMarker 待核验项见[升级记录](../archive/2026-11/2026-11-24-glitchtip-upgrade.md)。
 - 2026-10-27，公开 revision `05e178b` 已合并并推送 main，Backend、Analytics、ShotMarker 前端已发布，Nginx 扩展日志格式配置检查与平滑重载通过。5 个页面和 11 个静态资产均为 200，且与发布产物逐字节一致；新步骤/旧趋势 API 与 Cardgame health 只读检查通过。容器内隔离临时日志验证新旧接收格式，未向生产 Track 写入虚构事件。完整范围和未验收项见[发布记录](../archive/2026-10/2026-10-27-analytics-release-plan.md)。
 - 同日从 `441b658` 仅重新发布 ShotMarker 前端，将隐私页两节中英文共四处日志清理说明同步为 App 已实现的正常写入后/导出前清理。四入口及 8 个资源 HTTP 200 且与最终产物逐字节一致；本次追加发布不改 Backend、Nginx、Analytics 或业务留存规则。Chrome 的来源/版本筛选、三流程、未知来源历史趋势、失败空表与隐私新增字段验收见[同日发布记录](../archive/2026-10/2026-10-27-analytics-release-plan.md)。
 
