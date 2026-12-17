@@ -1,12 +1,12 @@
 # 在 WezTerm 里 Shift + 单击文件链接，怎么让 VS Code 把项目也打开？
 
-> **摘要：** 用 Pi 写代码，点了一下刚生成的 JS 文件，结果打开的是浏览器。我希望点击文件链接的时候，能用 VS Code 把对应的项目也一起打开。但如果文件是软链接，或者是在 /tmp 下生成的临时文件，怎么判断应该打开哪个项目？最后给 WezTerm 加了段 Lua 配置，通过 Shift + 单击实现了这个功能。
+> **摘要：** 点软链接下面的 `SKILL.md`，我想打开它实际所在的 Git 项目。可点 Pi 临时写在 `/tmp` 下的 JS 文件，我又想打开当前终端里的项目。
 
-我在 Mac 上用 WezTerm 跑 AI 编程助手 Pi。
+我在 Mac 上用 WezTerm 跑 AI 编程助手 Pi。Pi 写完一个 JS 文件，我点了下 `write` 后面的文件名，结果给我打开了个浏览器。
 
-第一次问 Pi，如果改了我自己写的一个 Skill，能不能点一下 `SKILL.md`，就在 VS Code 里打开 `personal-skills` 这个项目，然后打开对应的文件？
+之前问过 Pi，改了我自己写的 Skill，能不能点一下 `SKILL.md`，就在 VS Code 里打开 `personal-skills` 这个项目，再打开对应的文件？
 
-第二次直接给 Pi 截了张图。把目录名简化了下，留两行：
+这次直接给 Pi 截了张图。把目录名简化了下，留两行：
 
 ```text
 write /tmp/paragraph-test.ABC123/editor.js
@@ -49,9 +49,11 @@ git -C /Users/me/projects/personal-skills/skills/example rev-parse --show-toplev
 # /Users/me/projects/personal-skills
 ```
 
-所以给 `code` 传的第一个参数，优先用 `git rev-parse --show-toplevel` 返回的目录。如果是刚才的 `editor.js`，从临时目录往上找不到 Git 仓库，这个时候才用当前终端所在的项目。
+这次给 `code` 传的第一个参数就应该是 `personal-skills` 的路径。
 
-## 点一下文件名，在哪儿调 `code`？
+那刚才的 `editor.js` 呢？从它所在的临时目录往上找，找不到 Git 仓库。这个时候才从当前窗格的工作目录往上找。如果两边都找不到，就只打开文件。
+
+## Pi 回复里的链接和 `write` 后面的链接
 
 之前让 Pi 生成了一张封面，点回复里的「查看原图（1080 × 1440）」，没反应。查这个问题的时候，正好看了下点链接以后 Pi 做了什么。
 
@@ -98,7 +100,9 @@ return hyperlink(styledText, pathToFileURL(absolutePath).href);
 
 这里的 `cwd` 是项目目录，生成链接的时候就把路径转成了绝对路径。后面 `open` 在哪个目录下执行都能找到 `editor.js`。
 
-结果文件是打开了，用浏览器打开的。就算把 `.js` 的默认打开方式改成 VS Code，传过去的也只有文件路径，没有 `notes` 这个目录。
+那我把 `.js` 文件的默认打开方式改成 VS Code 行不行？
+
+还是少了个参数。传过去的只有 `/tmp/paragraph-test.ABC123/editor.js`。VS Code 怎么知道我在 `notes` 下面跑的 Pi？
 
 ## 为什么多按一个 Shift
 
@@ -115,7 +119,7 @@ Pi 全屏模式下会接管鼠标事件。WezTerm 有个配置叫 [bypass_mouse_
 - `uri` 里有 `/tmp/paragraph-test.ABC123/editor.js`。
 - [`pane:get_current_working_dir()`](https://wezterm.org/config/lua/pane/get_current_working_dir.html) 能取到这个窗格的工作目录，刚好是 `~/projects/notes`。
 
-两个参数都有了，直接在这个回调里调 `code` 就行。最后选了 Shift + 单击，没写 Pi 扩展。
+刚才缺的那个目录，在 `pane` 里就能拿到。最后没写 Pi 扩展，按住 Shift 单击，在 WezTerm 的这个回调里调 `code`。
 
 ## WezTerm 配置
 
@@ -181,13 +185,13 @@ return config
 
 保存配置后，WezTerm 没自动重载的话，按 `Cmd + R`。
 
-不用启动 Pi。分别在两个 Git 项目下执行下面的命令，按住 Shift 点一下打印出来的「打开 WezTerm 配置」。这里用的是 [OSC 8 超链接](https://wezterm.org/hyperlinks.html)，直接 `echo` 一个文件路径跟这个不一样。
+如果想单独试下这个配置，不用启动 Pi。分别在两个 Git 项目下执行下面的命令，按住 Shift 点一下打印出来的「打开 WezTerm 配置」。这里用的是 [OSC 8 超链接](https://wezterm.org/hyperlinks.html)，直接 `echo` 一个文件路径跟这个不一样。
 
 ```bash
 printf '\033]8;;file://%s/.wezterm.lua\033\\打开 WezTerm 配置\033]8;;\033\\\n' "$HOME"
 ```
 
-我的 `~/.wezterm.lua` 不在 Git 仓库里。让 Pi 模拟这两次点击，把启动 VS Code 的那一步换成打印参数。目录名简化了下：
+我让 Pi 模拟了这两次点击，没启动 VS Code，把最后一步换成了打印参数。我的 `~/.wezterm.lua` 不在 Git 仓库里，所以点的是同一个文件，前面跟的项目却不一样。目录名简化了下：
 
 ```bash
 # 在 notes 下点
