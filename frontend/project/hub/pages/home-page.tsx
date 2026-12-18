@@ -1,7 +1,8 @@
-import { FEATURED_WORKS, HOME } from "../shared/data";
-import { ARTICLES } from "../shared/articles";
-import { formatDateYmd } from "../shared/format";
-import type { Article } from "../types";
+import { FEATURED_WORKS, HOME } from "../shared/data.ts";
+import { ARTICLES } from "../shared/articles.ts";
+import { FEATURED_SKILLS } from "../shared/skills.ts";
+import { formatDateYmd } from "../shared/format.ts";
+import type { Article } from "../types.ts";
 import {
   ArrowIcon,
   CalendarIcon,
@@ -9,9 +10,10 @@ import {
   ExternalIcon,
   GitHubIcon,
   MailIcon,
-} from "../components/icons";
-import { Link } from "../components/link";
-import { WorkStatusBadge } from "../components/work-card";
+} from "../components/icons.tsx";
+import { Link } from "../components/link.tsx";
+import { SkillCard } from "../components/skill-card.tsx";
+import { WorkStatusBadge } from "../components/work-card.tsx";
 
 const sectionHeadingClassName =
   "text-[28px] font-semibold leading-9 tracking-normal text-[#171717]";
@@ -98,6 +100,30 @@ export const HomePage = ({ articles = ARTICLES }: HomePageProps) => {
           ))}
         </div>
       </div>
+
+      <section
+        id="featured-skills"
+        className="scroll-mt-24 border-b border-[#e5e5e5] py-20"
+      >
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <h2 className={sectionHeadingClassName}>skill</h2>
+          <Link
+            to="/skills"
+            ariaLabel="查看更多 Skills"
+            className="inline-flex h-10 items-center gap-2 self-start rounded-lg border border-[#d4d4d4] bg-white px-4 text-sm font-medium tracking-normal text-[#404040] transition-colors hover:border-[#009966] hover:text-[#009966] md:self-auto"
+          >
+            查看更多
+            <ArrowIcon />
+          </Link>
+        </div>
+        <ul role="list" className="mt-8 grid gap-5 lg:grid-cols-3">
+          {FEATURED_SKILLS.map((skill) => (
+            <li key={skill.slug}>
+              <SkillCard skill={skill} featured />
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <div
         id="featured-articles"

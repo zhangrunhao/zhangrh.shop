@@ -1,17 +1,19 @@
 import type { MouseEvent, ReactNode } from "react";
-import { withBase } from "../routing";
+import { withBase } from "../routing.ts";
 
 export const Link = ({
   to,
   children,
   className,
   ariaLabel,
+  ariaCurrent,
   onClick,
 }: {
   to: string;
   children: ReactNode;
   className?: string;
   ariaLabel?: string;
+  ariaCurrent?: "page" | "location";
   onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
 }) => {
   const isExternal =
@@ -42,6 +44,7 @@ export const Link = ({
     event.preventDefault();
     if (window.location.pathname !== href) {
       window.history.pushState({}, "", href);
+      window.scrollTo({ top: 0, behavior: "instant" });
       window.dispatchEvent(new PopStateEvent("popstate"));
     }
   };
@@ -51,6 +54,7 @@ export const Link = ({
       href={href}
       onClick={handleClick}
       aria-label={ariaLabel}
+      aria-current={ariaCurrent}
     >
       {children}
     </a>

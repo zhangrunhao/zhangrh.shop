@@ -1,3 +1,5 @@
+import type { NavItem } from "../shared/constants.ts";
+
 export const CalendarIcon = () => (
   <svg className="size-3" viewBox="0 0 24 24" fill="none" aria-hidden>
     <path
@@ -75,22 +77,34 @@ export const ExternalIcon = () => (
   </svg>
 );
 
-type NavIconName = "product" | "idea" | "about";
-
 export const NavIcon = ({
   icon,
   active,
 }: {
-  icon: NavIconName;
+  icon: NavItem["icon"];
   active: boolean;
 }) => {
-  const className = `size-4 ${active ? "text-[#009966]" : "text-neutral-500"}`;
+  const className = `hidden size-4 sm:block ${active ? "text-emerald-700" : "text-neutral-500"}`;
 
   if (icon === "product") {
     return (
       <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden>
         <path
           d="M12 3L20 7.5L12 12L4 7.5L12 3ZM4 7.5V16.5L12 21V12M20 7.5V16.5L12 21"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
+  if (icon === "skills") {
+    return (
+      <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden>
+        <path
+          d="M7 7L2 12L7 17M17 7L22 12L17 17M14 4L10 20"
           stroke="currentColor"
           strokeWidth="1.5"
           strokeLinecap="round"

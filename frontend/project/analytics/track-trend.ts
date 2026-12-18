@@ -1,3 +1,5 @@
+import { HUB_EVENTS } from "#common/hub-events.ts";
+
 export const TRACK_PROJECTS = ["hub", "cardgame", "shotmarker"] as const;
 export type TrackProject = (typeof TRACK_PROJECTS)[number];
 
@@ -7,13 +9,7 @@ export type TrackDays = (typeof TRACK_DAY_OPTIONS)[number];
 export const PROJECT_EVENTS = {
   hub: {
     defaultEvent: "home_page_load",
-    events: [
-      "home_page_load",
-      "products_page_load",
-      "articles_page_load",
-      "article_detail_page_load",
-      "about_page_load",
-    ],
+    events: HUB_EVENTS,
   },
   cardgame: {
     defaultEvent: "cardgame_page_load",

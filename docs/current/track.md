@@ -1,6 +1,7 @@
 # Track 埋点与趋势
 
-- 最近发布与外部核验：2026-10-27。来源与步骤查询、Nginx 扩展接收格式、Analytics 与 ShotMarker 隐私页面已部署；真实 App Store/TestFlight 发送仍须单独验收。
+- 2026-12-18，Hub 和 Analytics 已支持 Skills 列表及各详情页的独立访问事件。已核验浏览器发出的事件名和线上趋势查询，未验证生产写入，见 [Skills 发布记录](../archive/2026-12/2026-12-18-hub-skills-release.md)。
+- 2026-10-27，来源与步骤查询、Nginx 扩展接收格式、Analytics 与 ShotMarker 隐私页面已部署；真实 App Store/TestFlight 发送仍须单独验收。
 - Track 是公开、可伪造的产品观察数据，不用于计费、风控、审计或强一致业务指标。
 
 ## 有效数据契约
@@ -27,7 +28,18 @@
 
 ### Hub 与 Cardgame
 
-Hub：`home_page_load`、`products_page_load`、`articles_page_load`、`article_detail_page_load`、`about_page_load`。未知文章和未匹配路由不发送。
+Hub：`home_page_load`、`products_page_load`、`skills_page_load`、`articles_page_load`、`article_detail_page_load`、`about_page_load`。`skills_page_load` 只统计列表。未知 Skill、未知文章和未匹配路由不发送。
+
+Skill 详情页分别上报下列固定事件。Hub 与 Analytics 使用[同一份事件清单](../../frontend/common/hub-events.ts)，不把任意 URL 拼入事件名，不增加点击事件或请求字段。
+
+| Skill | 事件 |
+| --- | --- |
+| 博客写作 | `skill_write_blog_page_load` |
+| 项目文档治理 | `skill_manage_project_docs_page_load` |
+| 简历结构设计 | `skill_structure_resume_page_load` |
+| 简历项目经历 | `skill_write_resume_project_page_load` |
+| 英语日记批改 | `skill_correct_english_diary_page_load` |
+| 英文视频精读 | `skill_prepare_video_transcript_page_load` |
 
 Cardgame：`cardgame_page_load`、`create_room_click`、`join_room_click`、`ai_battle_click`、`play_cards_click`、`round_confirm_click`、`play_again_click`。点击表示触发动作，不表示业务成功。
 

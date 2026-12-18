@@ -1,15 +1,10 @@
-import { track } from "../../../common/track";
-import type { Route } from "./route";
+import { HUB_EVENTS, SKILL_PAGE_EVENTS } from "#common/hub-events.ts";
+import { track } from "#common/track.ts";
+import type { Route } from "./route.ts";
 
 export const HUB_PROJECT = "hub";
 
-export const HUB_EVENTS = [
-  "home_page_load",
-  "products_page_load",
-  "articles_page_load",
-  "article_detail_page_load",
-  "about_page_load",
-] as const;
+export { HUB_EVENTS };
 
 export type HubEvent = (typeof HUB_EVENTS)[number];
 
@@ -19,6 +14,12 @@ export const resolveHubPageEvent = (route: Route): HubEvent | null => {
   }
   if (route.name === "products") {
     return "products_page_load";
+  }
+  if (route.name === "skills") {
+    return "skills_page_load";
+  }
+  if (route.name === "skill-detail") {
+    return SKILL_PAGE_EVENTS[route.skill.slug];
   }
   if (route.name === "articles") {
     return "articles_page_load";

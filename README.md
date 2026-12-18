@@ -6,7 +6,7 @@
 
 以下地址是公开入口；可用性未在 2026-08-19 的文档迁移任务中重新验证。
 
-- [Hub](https://zhangrh.shop/hub/)：个人主页、作品与文章入口。
+- [Hub](https://zhangrh.shop/hub/)：个人主页、作品、[Skills](https://zhangrh.shop/hub/skills) 与文章入口。
 - [Cardgame](https://zhangrh.shop/cardgame/)：抽 5 选 3 的回合制卡牌 Demo。
 - [ShotMarker](https://zhangrh.shop/shotmarker/)：ShotMarker 产品介绍与帮助页面。
 - [Analytics](https://zhangrh.shop/analytics/)：按项目、事件和时间范围查看每日 PV/UV 趋势。
@@ -16,7 +16,7 @@
 
 | 目录 | 职责 |
 | --- | --- |
-| `frontend/project/hub` | 主站、作品与文章展示 |
+| `frontend/project/hub` | 主站、作品、[个人 Skills](./docs/current/project.md#hub-skills实现事实) 与文章展示 |
 | `frontend/project/cardgame` | Cardgame 浏览器界面与 WebSocket 客户端 |
 | `frontend/project/shotmarker` | ShotMarker 产品页面 |
 | `frontend/project/analytics` | 必选单事件的逐日 PV/UV 趋势 |

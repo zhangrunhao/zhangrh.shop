@@ -4,12 +4,19 @@
 
 ## 当前范围（实现事实）
 
-- Hub：个人主页、作品列表和 Markdown 文章；ShotMarker 与 WebTrace 作品卡以产品名和产品用途介绍产品，并链接各自默认产品入口。
+- Hub：个人主页、作品列表、个人 Skills 和 Markdown 文章；ShotMarker 与 WebTrace 作品卡以产品名和产品用途介绍产品，并链接各自默认产品入口。
 - Cardgame：回合制卡牌 Demo；在 Hub 中标记为暂停维护，独立页面仍保留。
 - ShotMarker：产品介绍、帮助和隐私说明。
 - Analytics：按项目、事件、时间范围和 PV/UV 口径查看逐日趋势。
 - WebTrace：网站时间追踪器的产品介绍、使用支持和中英双语隐私政策。
 - Backend：Cardgame HTTP/WebSocket 服务和 Track 只读趋势、ShotMarker 步骤查询。
+
+## Hub Skills（实现事实）
+
+- 首页的 `skill` 区域展示博客写作、项目文档治理和英语日记批改。`/hub/skills` 在桌面和移动端均为单列，另展示简历结构设计、简历项目经历和英文视频精读。详情地址为 `/hub/skills/<slug>`，未知条目显示 404。
+- [Skills 配置](../../frontend/project/hub/shared/skills.ts)维护顺序、固定短名、Skill 标识、卡片问题和首页精选。`frontend/project/hub/content/skills/<slug>/index.md` 的一级标题为名称，首段为“背景”，后续段落为“如何解决”，支持行内代码。
+- 详情页仅在配置了 `sourceUrl` 时显示 GitHub 链接。六项均指向 [zhangrh-agent-skills](https://github.com/zhangrunhao/zhangrh-agent-skills/tree/main/skills) 下各自的公开目录，2026-12-18 逐项核验可访问。
+- 列表和每个详情页分别统计访问量，见 [Track 事件目录](./track.md#hub-与-cardgame)。
 
 ## WebTrace 公开内容（实现事实）
 
@@ -39,7 +46,7 @@
 
 | 路径 | 职责 |
 | --- | --- |
-| `frontend/project/hub` | 主页、作品和文章 |
+| `frontend/project/hub` | 主页、作品、Skills 和文章 |
 | `frontend/project/cardgame` | Cardgame 页面和 WebSocket 客户端 |
 | `frontend/project/shotmarker` | ShotMarker 产品页面 |
 | `frontend/project/analytics` | Track 趋势与 ShotMarker 来源/步骤页面 |
@@ -56,7 +63,8 @@
 - 服务器、网络、证书和实际生产配置由独立私有台账维护；公开仓库只保留理解公开契约所需的摘要。
 - 跨仓库的同一项当前事实只保留一个权威来源，其他仓库只保留必要摘要或链接。
 - 密码、私钥、Token 和 `.env` 实际值不进入文档仓库。
-- Hub 文章属于产品内容，不进入项目文档的 Change 生命周期。
+- Hub 文章和 Skill 介绍属于产品内容，不进入项目文档的 Change 生命周期。
+- Skills 展示个人遇到的问题和解决思路，详细过程留给博客。详情地址不随本地 Skill 改名而变化。源码由作者选择公开，网站链接到对应的 GitHub 目录，不自动读取或同步本地 Skill，不提供下载包。
 - ShotMarker 的默认产品入口是 `/shotmarker/`，并与 `/shotmarker/how-to` 渲染相同的产品介绍和使用说明；支持页固定保留在 `/shotmarker/support`。
 - Hub 的 ShotMarker 作品卡表示完整产品，不以 Support 命名或只描述支持与隐私页面，并链接默认产品入口。
 - Hub 的 WebTrace 作品卡表示完整产品，文案聚焦本机统计、按周回看的 14 天双线趋势与访问明细，并链接默认产品入口 `/webtrace/`。

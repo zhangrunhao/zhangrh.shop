@@ -76,7 +76,7 @@ test("homepage work cards are fully clickable and use green background hover", (
 
   assert.match(
     homePage,
-    /import \{ FEATURED_WORKS, HOME \} from "\.\.\/shared\/data";/,
+    /import \{ FEATURED_WORKS, HOME \} from "\.\.\/shared\/data\.ts";/,
   );
   assert.match(homePage, /\{FEATURED_WORKS\.map\(\(work\) => \(/);
   assert.doesNotMatch(homePage, /HOME\.featuredWorks/);
@@ -99,7 +99,7 @@ test("homepage uses the latest three generated articles with numeric links", () 
 
   assert.match(
     homePage,
-    /import \{ ARTICLES \} from "\.\.\/shared\/articles";/,
+    /import \{ ARTICLES \} from "\.\.\/shared\/articles\.ts";/,
   );
   assert.match(homePage, /\{ articles = ARTICLES \}: HomePageProps/);
   assert.match(homePage, /const latestArticles = articles\.slice\(0, 3\);/);

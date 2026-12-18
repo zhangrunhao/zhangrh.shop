@@ -4,6 +4,10 @@ import test from "node:test";
 
 const styles = readFileSync(new URL("./styles.css", import.meta.url), "utf8");
 
+test("long Skill event names can wrap in the mobile trend summary", () => {
+  assert.match(styles, /\.trend-meta\s*\{[^}]*overflow-wrap:\s*anywhere;/);
+});
+
 test("Analytics chart styles keep values readable and touch targets usable", () => {
   assert.match(
     styles,

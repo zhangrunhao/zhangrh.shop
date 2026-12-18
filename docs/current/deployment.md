@@ -1,6 +1,6 @@
 # 部署与生产边界
 
-本文同时记录公开部署契约和仓库发布实现。Backend、Analytics、ShotMarker 与 Track 接收格式最近于 2026-10-27 发布；实际服务器、网络、证书和生产配置由私有台账维护，未因本次发布扩大其他服务的核验范围。
+本文同时记录公开部署契约和仓库发布实现。Hub 与 Analytics 于 2026-12-18 发布；Backend、ShotMarker 与 Track 接收格式的上次发布记录为 2026-10-27。实际服务器、网络、证书和生产配置由私有台账维护。
 
 ## 公开拓扑（有效决定）
 
@@ -51,6 +51,8 @@ Track 的容器内读取路径见 [Backend](./backend.md)，文件模型和查�
 用户于 2026-10-27 明确授权提交、合并 main 及发布。网站已按 Backend、Nginx 扩展接收格式、Analytics/ShotMarker 页面顺序完成发布；App 的上传、审核和端到端状态由 ShotMarker 仓库维护。旧四字段保留，不回填、不清空。Nginx 示例及合并位置见[接收说明](../../backend/examples/track-nginx.md)；它不替代具体生产配置。真实渠道的新 App 上报尚未验收，历史记录仍归未知。
 
 ## 外部状态（带日期事实）
+
+- 2026-12-18，Analytics 和 Hub 的 Skills 栏目已发布，9 个页面入口和 8 个静态资源均与首次发布产物逐字节一致。当天仅追加发布 Hub：首页标题改为 `skill`，列表改为单列，六个详情页分列背景、解决方式并链接到各自的 GitHub 目录。追加发布后 8 个 Hub 页面和 5 个静态资源均返回 HTTP 200 且与新产物逐字节一致。未向生产 Track 写入测试事件。见 [Skills 发布记录](../archive/2026-12/2026-12-18-hub-skills-release.md)。
 
 - 2026-11-24，GlitchTip 升级至 6.2.6，公网健康检查与登录页均返回 HTTP 200。Timeline 事件抽查和 ShotMarker 待核验项见[升级记录](../archive/2026-11/2026-11-24-glitchtip-upgrade.md)。
 - 2026-10-27，公开 revision `05e178b` 已合并并推送 main，Backend、Analytics、ShotMarker 前端已发布，Nginx 扩展日志格式配置检查与平滑重载通过。5 个页面和 11 个静态资产均为 200，且与发布产物逐字节一致；新步骤/旧趋势 API 与 Cardgame health 只读检查通过。容器内隔离临时日志验证新旧接收格式，未向生产 Track 写入虚构事件。完整范围和未验收项见[发布记录](../archive/2026-10/2026-10-27-analytics-release-plan.md)。

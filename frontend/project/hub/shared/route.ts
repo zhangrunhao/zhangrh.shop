@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
-import { normalizePath } from "../routing";
+import { normalizePath } from "../routing.ts";
+import { SKILLS, type Skill } from "./skills.ts";
 
 export type Route =
   | { name: "home" }
   | { name: "products" }
+  | { name: "skills" }
+  | { name: "skill-detail"; skill: Skill }
   | { name: "articles" }
   | { name: "article-detail"; articleId: string }
   | { name: "about" }
@@ -17,6 +20,13 @@ export const resolveRoute = (pathname: string): Route => {
   }
   if (path === "/products") {
     return { name: "products" };
+  }
+  if (path === "/skills") {
+    return { name: "skills" };
+  }
+  if (path.startsWith("/skills/")) {
+    const skill = SKILLS.find((item) => path === `/skills/${item.slug}`);
+    return skill ? { name: "skill-detail", skill } : { name: "not-found" };
   }
   if (path === "/articles") {
     return { name: "articles" };

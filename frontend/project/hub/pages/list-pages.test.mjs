@@ -16,10 +16,11 @@ const readJson = (relativePath) =>
 const hubFileExists = (relativePath) =>
   fs.existsSync(path.join(hubRoot, relativePath));
 
-test("header navigation shows works, articles, and about me tabs only", () => {
+test("header navigation shows works, Skills, articles, and about me", () => {
   const constants = readHubFile("shared/constants.ts");
 
   assert.match(constants, /label: "作品"/);
+  assert.match(constants, /label: "Skills"/);
   assert.match(constants, /label: "文章"/);
   assert.match(constants, /label: "关于我"/);
   assert.match(constants, /to: "\/articles"/);
@@ -127,7 +128,7 @@ test("article list reads generated articles and links by numeric id", () => {
 test("article route uses /articles and old content paths are removed", () => {
   const app = readHubFile("app.tsx");
   const route = readHubFile("shared/route.ts");
-  const tracking = readHubFile("shared/tracking.ts");
+  const events = readHubFile("../../common/hub-events.ts");
 
   assert.match(route, /path === "\/articles"/);
   assert.match(route, /name: "articles"/);
@@ -135,8 +136,8 @@ test("article route uses /articles and old content paths are removed", () => {
   assert.match(route, /\\d\{6\}/);
   assert.match(app, /route\.name === "articles"/);
   assert.match(app, /route\.name === "article-detail"/);
-  assert.match(tracking, /"articles_page_load"/);
-  assert.match(tracking, /"article_detail_page_load"/);
+  assert.match(events, /"articles_page_load"/);
+  assert.match(events, /"article_detail_page_load"/);
 
   assert.doesNotMatch(route, /path === "\/ideas"/);
   assert.doesNotMatch(route, /path === "\/reviews"/);

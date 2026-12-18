@@ -218,6 +218,7 @@ button:disabled {
 
 .trend-meta {
   margin: 10px 0 22px;
+  overflow-wrap: anywhere;
   color: var(--muted);
   font-size: 13px;
 }
@@ -421,7 +422,7 @@ code {
   *,
   *::before,
   *::after {
-    scroll-behavior: auto !important;
+    scroll-behavior: auto;
   }
 }
 

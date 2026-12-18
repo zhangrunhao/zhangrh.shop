@@ -9,7 +9,7 @@ import {
   fetchTrackTrend,
   parseTrackTrend,
   type TrackTrend,
-} from "./track-trend";
+} from "./track-trend.ts";
 
 const daily: TrackTrend["daily"] = [
   { date: "2026-08-10", pv: 4, uv: 3 },
@@ -31,6 +31,13 @@ test("PROJECT_EVENTS matches the three approved event catalogs", () => {
       events: [
         "home_page_load",
         "products_page_load",
+        "skills_page_load",
+        "skill_write_blog_page_load",
+        "skill_manage_project_docs_page_load",
+        "skill_structure_resume_page_load",
+        "skill_write_resume_project_page_load",
+        "skill_correct_english_diary_page_load",
+        "skill_prepare_video_transcript_page_load",
         "articles_page_load",
         "article_detail_page_load",
         "about_page_load",

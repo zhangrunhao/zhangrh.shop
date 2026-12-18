@@ -32,6 +32,8 @@ test("Hub resolves supported routes and rejects retired paths", async (t) => {
 
     await t.test("maps current list routes", () => {
       assert.deepEqual(resolveRoute("/products"), { name: "products" });
+      assert.deepEqual(resolveRoute("/skills"), { name: "skills" });
+      assert.deepEqual(resolveRoute("/hub/skills/"), { name: "skills" });
       assert.deepEqual(resolveRoute("/articles"), { name: "articles" });
     });
 
