@@ -6,8 +6,8 @@ export const PRIVACY_PATH = "/webtrace/privacy";
 export const ZHANGRH_SHOP_URL = "https://zhangrh.shop/hub/";
 export const CHROME_WEB_STORE_URL = "https://chromewebstore.google.com/detail/webtrace/efpighgeknabppbmfjpkfmebmnmckpgj";
 export const EFFECTIVE_DATE = "September 3, 2026";
-export const LAST_UPDATED = "2026-09-29";
-export const SUPPORT_LAST_UPDATED = "2026-10-19";
+export const LAST_UPDATED = "2026-12-19";
+export const SUPPORT_LAST_UPDATED = "2026-12-19";
 
 export type ContentBlock =
   | { kind: "paragraph"; text: string; className?: string }
@@ -49,10 +49,15 @@ export const homeContent = {
   description: "WebTrace 在本机统计你配置的网站打开次数与有效观看时长，提供可按周回看的 14 天双线趋势和访问明细。",
   eyebrow: "Chrome Web Store · 已上架",
   headline: "看见时间去了哪里，数据仍留在你的电脑里。",
-  lead: "WebTrace 帮你统计主动配置的网站每天打开了多少次、真正查看了多久。两项指标在同一张图中展示，默认展示最近 14 天，支持按周回看更早记录。",
+  lead: "选好想统计的网站，看看每天打开了几次、实际看了多久。两项指标在同一张图中展示，默认显示最近 14 天，可按周回看更早记录。",
+  timer: {
+    title: ["今天看了多久？", "这次呢？"],
+    description: "在你添加的网站上，浮窗每秒更新两行时间。“今日”累计本站当天的有效观看时长，午夜归零。“本次”只计算这次访问，切到别处会暂停，回来接着计时。",
+    position: "挡住正文时，按住浮窗拖到合适的地方。下次打开这个网站，浮窗还在你选的位置。",
+  },
   privacyCallout: {
     title: "只记录必要信息，只保存在本机",
-    text: "WebTrace 只记录你主动配置的网站名称和可注册主域名、打开时间、结束时间和有效观看时长。这些数据全部仅保存在本机的当前 Chrome 配置文件中；不上传、不出售、不用于广告，也不与第三方共享。",
+    text: "WebTrace 记录你主动配置的网站名称和可注册主域名、打开时间、结束时间和有效观看时长。移动过浮窗后，还会记住该网站的浮窗位置。这些数据全部仅保存在本机的当前 Chrome 配置文件中；不上传、不出售、不用于广告，也不与第三方共享。",
   },
   steps: [
     {
@@ -77,15 +82,18 @@ export const homeContent = {
       "网站名称和归一化后的可注册主域名",
       "打开时间、结束时间、有效观看区间和计算后的时长",
       "关联网站、访问和当前浏览器会话所需的随机技术标识与恢复 checkpoint",
+      "拖动后的浮窗位置：网站标识、靠近的两条边和对应距离",
     ],
     notRecorded: [
       "不保存完整 URL、路径、查询参数、网页标题、网页内容、输入内容或 Cookie",
-      "不记录姓名、邮箱、账号、广告标识、精确位置、鼠标移动或键盘输入",
+      "不记录姓名、邮箱、账号、广告标识、精确位置或键盘输入",
+      "不保存拖动轨迹，不监控网页其他区域的指针移动",
     ],
-    retention: "访问记录默认长期保留。你可以按网站永久删除历史；删除历史会保留网站配置并继续统计。卸载扩展会移除 Chrome 为 WebTrace 保存的扩展本地数据。",
+    retention: "访问记录和浮窗位置默认长期保留。按网站删除历史后，网站配置和浮窗位置仍会保留。再次拖动可覆盖原位置，卸载扩展会移除扩展本地数据。",
   },
   features: [
     "今日打开次数与有效使用时长",
+    "按网站记忆浮窗位置（1.2.0 起）",
     "打开次数与有效时长同图展示，每屏 14 天",
     "每次前后移动一周，一键回到最新",
     "悬停高亮对应指标与每日数值，浮层显示完整日期",
@@ -125,7 +133,7 @@ export const supportPage: ContentPage = {
       blocks: [
         {
           kind: "internalLink",
-          prefix: "WebTrace 1.1.0 已上架，前往 ",
+          prefix: "前往 ",
           label: "Chrome 应用商店安装 WebTrace",
           href: CHROME_WEB_STORE_URL,
           suffix: "，点击“添加至 Chrome”并按提示完成安装。",
@@ -156,6 +164,22 @@ export const supportPage: ContentPage = {
       ],
     },
     {
+      id: "timer",
+      title: "网页计时浮窗（1.2.0 起）",
+      blocks: [
+        {
+          kind: "list",
+          items: [
+            "从站外进入已配置的网站后，右上角会显示浮窗。若看不到，请在 Chrome 的扩展程序管理页确认已安装 1.2.0 或更高版本，并允许访问该网站。更新扩展后请刷新原有网页。",
+            "“今日”是本站当天所有访问的有效时长，按本地午夜归零。“本次”按一次访问累计，即使跨过午夜也不清零。",
+            "刷新或在同一网站内跳转不会重置“本次”。从当前访问继承的子标签共享这次时长；独立进入网站则另计一次。切换窗口、暂停后返回不重复计时。",
+            "按住浮窗拖动即可调整位置。每个网站单独记忆，子域名共享位置。其他同站标签页再次激活时会使用新位置。",
+            "浮窗按秒显示，后台每 4 秒确认一次，和分析页可能暂差几秒。部分原生全屏播放器不能显示浮窗，仍按有效观看条件计时，退出全屏后恢复显示。",
+          ],
+        },
+      ],
+    },
+    {
       id: "reports",
       title: "趋势、明细和网站顺序",
       blocks: [
@@ -179,7 +203,7 @@ export const supportPage: ContentPage = {
       blocks: [
         {
           kind: "paragraph",
-          text: "在“管理网站”中选择“删除历史”并再次确认，会永久删除该网站的全部访问记录且无法撤销。删除历史会保留网站配置并继续统计，下一次有效进入会产生新记录。",
+          text: "在“管理网站”中选择“删除历史”并再次确认，会永久删除该网站的全部访问记录且无法撤销。删除历史会保留网站配置并继续统计，也会保留浮窗位置。当前浮窗消失，下一次有效进入会从零开始记录。",
         },
       ],
     },
@@ -233,6 +257,10 @@ export const privacyPage: ContentPage = {
       blocks: [
         {
           kind: "paragraph",
+          text: "The floating timer and its position preference apply to versions that include this feature. / 下文有关浮窗及位置偏好的说明仅适用于包含此功能的版本。",
+        },
+        {
+          kind: "paragraph",
           text: "WebTrace processes the website name and registrable domain that you configure; opening time, ending time, active viewing intervals, and duration; random technical identifiers used to associate websites, visits, and the current browser session; and a lightweight recovery checkpoint.",
         },
         {
@@ -249,6 +277,15 @@ export const privacyPage: ContentPage = {
           className: "language-block",
           text: "为判断有效时长，WebTrace 会临时处理活动标签页关联、Chrome 窗口前台与最小化状态、页面可见状态和设备锁屏状态。Chrome 会向扩展提供导航 URL；WebTrace 只在内存中解析主机名用于域名匹配，不保存完整 URL、路径、查询参数或网页标题。",
         },
+        {
+          kind: "paragraph",
+          text: "When you drag the timer, WebTrace uses pointer coordinates temporarily to reposition it. It stores only the website identifier, the nearest horizontal and vertical edges, and the distances from those edges. It does not save the drag path or monitor pointer movement elsewhere on the page.",
+        },
+        {
+          kind: "paragraph",
+          className: "language-block",
+          text: "拖动计时浮窗时，WebTrace 临时使用指针坐标来移动浮窗。位置偏好只保存网站标识、靠近的两条边及对应距离，不保存拖动轨迹，也不监控网页其他区域的指针移动。",
+        },
       ],
     },
     {
@@ -257,12 +294,12 @@ export const privacyPage: ContentPage = {
       blocks: [
         {
           kind: "paragraph",
-          text: "WebTrace does not store full URLs, paths, query parameters, page titles, website content, form input, passwords, cookies, authentication data, names, email addresses, account identifiers, advertising identifiers, precise location, mouse movement, keystrokes, or ordinary input-idle state. The content script does not read the page DOM.",
+          text: "WebTrace does not store full URLs, paths, query parameters, page titles, website content, form input, passwords, cookies, authentication data, names, email addresses, account identifiers, advertising identifiers, precise location, mouse movement, keystrokes, or ordinary input-idle state. The content script uses the page structure to mount, position and display the timer, including during fullscreen changes. It does not collect page content.",
         },
         {
           kind: "paragraph",
           className: "language-block",
-          text: "WebTrace 不保存完整 URL、路径、查询参数、网页标题、网页内容、输入内容或 Cookie，也不读取密码、认证数据、姓名、邮箱、账号标识、广告标识、精确位置、鼠标移动、键盘输入或普通无输入状态。内容脚本不读取页面 DOM。",
+          text: "WebTrace 不保存完整 URL、路径、查询参数、网页标题、网页内容、输入内容或 Cookie，也不读取密码、认证数据、姓名、邮箱、账号标识、广告标识、精确位置或键盘输入，不保存鼠标移动轨迹或普通无输入状态。内容脚本仅为挂载、定位浮窗及适配全屏而使用必要的页面结构，不采集页面内容。",
         },
       ],
     },
@@ -279,6 +316,15 @@ export const privacyPage: ContentPage = {
           className: "language-block",
           text: "这些数据仅用于展示你配置网站的打开次数和有效观看时长、今日概览、历史趋势、逐次访问明细、网站顺序，以及异常退出后的本地恢复。趋势默认展示最近 14 天，支持按周回看更早记录。",
         },
+        {
+          kind: "paragraph",
+          text: "The on-page timer shows today's and the current visit's active viewing duration for that website. The position preference is used only to restore the timer layout.",
+        },
+        {
+          kind: "paragraph",
+          className: "language-block",
+          text: "网页浮窗仅展示当前网站今日和本次访问的有效观看时长，位置偏好只用于恢复浮窗布局。",
+        },
       ],
     },
     {
@@ -287,12 +333,12 @@ export const privacyPage: ContentPage = {
       blocks: [
         {
           kind: "paragraph",
-          text: "Website configuration is stored in chrome.storage.local. Current-session tab associations and the recovery checkpoint mirror are stored in chrome.storage.session. Visit records are stored in the extension's IndexedDB database. All are stored only in the current Chrome profile on your device.",
+          text: "Website configuration and saved timer positions are stored in chrome.storage.local. Current-session tab associations and the recovery checkpoint mirror are stored in chrome.storage.session. Visit records are stored in the extension's IndexedDB database. All are stored only in the current Chrome profile on your device.",
         },
         {
           kind: "paragraph",
           className: "language-block",
-          text: "网站配置保存在 chrome.storage.local；当前会话的标签关联和恢复 checkpoint 镜像保存在 chrome.storage.session；访问记录保存在扩展自己的 IndexedDB。以上内容全部仅保存在你设备的当前 Chrome 配置文件中。",
+          text: "网站配置和浮窗位置保存在 chrome.storage.local；当前会话的标签关联和恢复 checkpoint 镜像保存在 chrome.storage.session；访问记录保存在扩展自己的 IndexedDB。以上内容全部仅保存在你设备的当前 Chrome 配置文件中。",
         },
       ],
     },
@@ -308,6 +354,15 @@ export const privacyPage: ContentPage = {
           kind: "paragraph",
           className: "language-block",
           text: "访问记录默认长期保留，没有自动过期。趋势默认展示最近 14 天，支持按周回看更早记录；切换展示窗口不会删除已保存的数据。你可以在“管理网站”中按网站永久删除访问历史；操作不可撤销，但删除历史会保留网站配置并继续统计。卸载 WebTrace 会移除 Chrome 为该扩展保存的本地数据。",
+        },
+        {
+          kind: "paragraph",
+          text: "A saved position is retained locally until you drag the timer again to replace it or uninstall WebTrace. Deleting a site's history does not delete its position preference.",
+        },
+        {
+          kind: "paragraph",
+          className: "language-block",
+          text: "浮窗位置在本机长期保留，再次拖动可覆盖；按网站删除访问历史不删除位置，卸载扩展会移除位置偏好。",
         },
         {
           kind: "paragraph",
@@ -338,10 +393,10 @@ export const privacyPage: ContentPage = {
           kind: "list",
           items: [
             "idle：只用于判断设备是否锁屏；普通无输入状态不会停止计时，也不会保存输入行为。",
-            "storage：在 chrome.storage.local 和 chrome.storage.session 保存网站配置与当前会话恢复信息。",
+            "storage：在 chrome.storage.local 保存网站配置和浮窗位置，在 chrome.storage.session 保存当前会话恢复信息。",
             "unlimitedStorage：让扩展 IndexedDB 长期保存访问历史，不用于缓存网页内容。",
             "webNavigation：识别进入、离开、刷新、站内和跨子域名导航；完整 URL 只被临时解析，不会持久化。",
-            "HTTP/HTTPS host access：在用户可能主动配置的网站上确认页面可见并匹配主机名；内容脚本不读取 DOM、正文、表单或 Cookie。",
+            "HTTP/HTTPS host access：确认页面可见性并匹配主机名，在已配置网站显示计时浮窗。内容脚本不采集网页正文、表单或 Cookie。",
           ],
         },
       ],

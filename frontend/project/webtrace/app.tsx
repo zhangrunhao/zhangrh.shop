@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import dashboardImage from "./assets/webtrace-dashboard.png";
+import timerImage from "./assets/webtrace-timer.png";
 import iconImage from "./assets/icon-128.png";
 import {
   APP_NAME,
@@ -121,6 +122,9 @@ export const HomePage = () => (
           </div>
           <img
             src={dashboardImage}
+            width={1280}
+            height={800}
+            fetchPriority="high"
             alt="WebTrace 分析页，展示合成网站数据、14 天双线趋势和按周浏览按钮"
           />
           <figcaption>真实扩展界面 · 纯合成演示数据</figcaption>
@@ -150,6 +154,26 @@ export const HomePage = () => (
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="content-section timer-section" aria-labelledby="timer-title">
+        <div className="section-heading">
+          <p className="section-kicker">网页计时浮窗 · 1.2.0 起</p>
+          <h2 id="timer-title">{homeContent.timer.title.map(part => <span key={part}>{part}</span>)}</h2>
+          <p>{homeContent.timer.description}</p>
+          <p>{homeContent.timer.position}</p>
+          <a className="text-link" href={`${SUPPORT_PATH}/#timer`}>了解计时规则与版本要求</a>
+        </div>
+        <figure>
+          <img
+            src={timerImage}
+            width={1280}
+            height={800}
+            loading="lazy"
+            alt="示例文章右上角的 WebTrace 浮窗：今日 1 小时 10 分 5 秒，本次 5 秒"
+          />
+          <figcaption>示例网页上的实际浮窗 · 合成数据 · 功能以安装版本为准</figcaption>
+        </figure>
       </section>
 
       <section className="content-section measurement-section" aria-labelledby="measurement-title">
@@ -192,7 +216,7 @@ export const HomePage = () => (
       <section className="content-section" aria-labelledby="features-title">
         <div className="section-heading">
           <p className="section-kicker">04 / 功能</p>
-          <h2 id="features-title">一个安静、专注的分析页</h2>
+          <h2 id="features-title">浏览时看时长，回顾时看趋势</h2>
         </div>
         <div className="feature-grid">
           {homeContent.features.map((feature) => (
@@ -224,6 +248,12 @@ export const HomePage = () => (
 
 export const ContentPage = ({ page }: { page: ContentPageModel }) => {
   const isPrivacy = page === privacyPage;
+  useEffect(() => {
+    // The initial HTML shell has no section anchors until React mounts.
+    const section = window.location.hash.slice(1);
+    if (section) document.getElementById(section)?.scrollIntoView();
+  }, [page]);
+
   return (
     <PageShell current={isPrivacy ? "privacy" : "support"}>
       <main className={`content-page ${isPrivacy ? "policy-page" : "support-page"}`}>

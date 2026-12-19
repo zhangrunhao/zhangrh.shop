@@ -8,6 +8,7 @@ import {
   LAST_UPDATED,
   PRIVACY_PATH,
   SUPPORT_PATH,
+  SUPPORT_LAST_UPDATED,
   homeContent,
   privacyPage,
   supportPage,
@@ -22,7 +23,8 @@ test("WebTrace publishes stable brand, contact, route, and date constants", () =
   assert.equal(SUPPORT_PATH, "/webtrace/support");
   assert.equal(PRIVACY_PATH, "/webtrace/privacy");
   assert.equal(EFFECTIVE_DATE, "September 3, 2026");
-  assert.equal(LAST_UPDATED, "2026-09-29");
+  assert.equal(LAST_UPDATED, "2026-12-19");
+  assert.equal(SUPPORT_LAST_UPDATED, "2026-12-19");
 });
 
 test("WebTrace content matches the implemented local data boundary", () => {
@@ -55,6 +57,16 @@ test("WebTrace privacy policy states the same material facts in English", () => 
   ]) {
     assert.match(allText, new RegExp(phrase, "i"));
   }
+});
+
+test("the timer disclosure covers scope, position storage and deletion in both languages", () => {
+  const policy = JSON.stringify(privacyPage);
+  for (const phrase of [
+    "仅适用于包含此功能的版本", "临时使用指针坐标", "不保存拖动轨迹", "不删除位置",
+    "saved timer positions", "does not save the drag path", "does not delete its position preference",
+  ]) assert.ok(policy.includes(phrase), phrase);
+  assert.doesNotMatch(policy, /不读取页面 DOM|不读取 DOM|does not read the page DOM/);
+  assert.doesNotMatch(allText, /1\.2\.0 已上架/);
 });
 
 test("WebTrace content explains real behavior without inventing unavailable features", () => {

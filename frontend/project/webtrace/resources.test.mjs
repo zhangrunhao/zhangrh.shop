@@ -27,15 +27,17 @@ test("WebTrace default metadata and resources are local", async () => {
   assert.doesNotMatch(html, /<(?:script|link|img)\b[^>]*(?:src|href)="https?:\/\//i);
 });
 
-test("WebTrace carries the confirmed icon and synthetic dashboard screenshot", async () => {
+test("WebTrace carries the confirmed icon and both synthetic screenshots", async () => {
   assert.deepEqual(
     await readPngDimensions(new URL("./assets/icon-128.png", import.meta.url)),
     { width: 128, height: 128 },
   );
-  assert.deepEqual(
-    await readPngDimensions(new URL("./assets/webtrace-dashboard.png", import.meta.url)),
-    { width: 1280, height: 800 },
-  );
+  for (const name of ["webtrace-dashboard.png", "webtrace-timer.png"]) {
+    assert.deepEqual(
+      await readPngDimensions(new URL(`./assets/${name}`, import.meta.url)),
+      { width: 1280, height: 800 },
+    );
+  }
 });
 
 test("WebTrace styles include mobile, focus, and reduced-motion safeguards", async () => {
