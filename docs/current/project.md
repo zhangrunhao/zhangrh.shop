@@ -20,9 +20,9 @@
 
 ## WebTrace 公开内容（实现事实）
 
-- 首页与支持页链接原[Chrome 应用商店条目](https://chromewebstore.google.com/detail/webtrace/efpighgeknabppbmfjpkfmebmnmckpgj)。本地首页首屏展示「今日 / 本次」计时浮窗，在安装按钮前注明需要 1.2.0 或更高版本；分析页截图用于解释 14 天双线趋势。2026-12-19 核验线上首屏仍为分析页截图，浮窗介绍在使用步骤之后。
-- 本地支持页说明如何查看安装版本、跨窗口移动标签页无需刷新、最小化时暂停计时，以及跨午夜、同站子标签、刷新、拖动、全屏与删除行为。保留从旧版 TimeTracker 升级需重新配置网站的提示。
-- 2026-12-19，[首页](https://zhangrh.shop/webtrace/)、[支持页](https://zhangrh.shop/webtrace/support/)与[中英隐私政策](https://zhangrh.shop/webtrace/privacy/)已同步浮窗说明及位置偏好的处理边界。已核对三个入口和五个静态资源，见[发布记录](../archive/2026-12/2026-12-19-webtrace-1-2-release.md)。
+- 首页与支持页链接原[Chrome 应用商店条目](https://chromewebstore.google.com/detail/webtrace/efpighgeknabppbmfjpkfmebmnmckpgj)。首页首屏展示「今日 / 本次」计时浮窗，在安装按钮前注明需要 1.2.0 或更高版本；分析页截图用于解释 14 天双线趋势。
+- 支持页说明如何查看安装版本、跨窗口移动标签页无需刷新、最小化时暂停计时，以及跨午夜、同站子标签、刷新、拖动、全屏与删除行为。保留从旧版 TimeTracker 升级需重新配置网站的提示。
+- 2026-12-19，[首页](https://zhangrh.shop/webtrace/)、[支持页](https://zhangrh.shop/webtrace/support/)与[中英隐私政策](https://zhangrh.shop/webtrace/privacy/)已同步浮窗说明及位置偏好的处理边界。首屏调整发布后，已在桌面和移动视口核对三页、两张截图、版本与趋势锚点，见[发布记录](../archive/2026-12/2026-12-19-webtrace-1-2-release.md)。
 - 从公开仓库 revision `0c83897` 起，`/webtrace/`、`/webtrace/support/` 和 `/webtrace/privacy/` 分别提供产品与使用说明、问题排查和中英双语隐私政策；未知产品内路径在 SPA 内显示 WebTrace 自己的 404。无尾斜杠的支持和隐私地址由生产服务器规范化到对应目录地址。
 - 首页说明 WebTrace 记录已配置网站的名称、可注册主域名、打开与结束时间、有效观看区间和时长。用户拖动浮窗时临时处理指针坐标，只保留每站选定的靠边方向及距离，不保存拖动轨迹。数据留在本机当前 Chrome 配置文件中，不上传、不出售、不用于广告或与第三方共享。
 - 隐私政策说明用途、`chrome.storage.local`、`chrome.storage.session`、IndexedDB、默认长期保留、按网站永久删除历史、卸载删除、权限理由和 Chrome Web Store Limited Use 规则；完整 URL 只在内存中用于解析主机名，不持久化路径、查询或页面内容。
