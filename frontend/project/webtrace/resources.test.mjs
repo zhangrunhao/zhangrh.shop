@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { homeContent } from "./content.ts";
 
 const PNG_SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 
@@ -19,10 +20,8 @@ test("WebTrace default metadata and resources are local", async () => {
 
   assert.match(html, /<html lang="zh-CN">/);
   assert.match(html, /<title>WebTrace - 网站时间追踪器<\/title>/);
-  assert.match(
-    html,
-    /name="description"\s+content="WebTrace 在本机统计你配置的网站打开次数与有效观看时长，提供可按周回看的 14 天双线趋势和访问明细。"/,
-  );
+  assert.equal(html.match(/name="description"\s+content="([^"]+)"/)?.[1], homeContent.description);
+  assert.match(homeContent.description, /1\.2\.0 起.*网页浮窗.*14 天双线趋势/);
   assert.match(html, /rel="icon"[^>]*href="\.\/assets\/icon-128\.png"/);
   assert.doesNotMatch(html, /<(?:script|link|img)\b[^>]*(?:src|href)="https?:\/\//i);
 });

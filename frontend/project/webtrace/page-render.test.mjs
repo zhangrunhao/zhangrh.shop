@@ -35,16 +35,24 @@ const withWebTraceModule = async (callback) => {
 };
 
 test("WebTrace home renders one product heading, real screenshot, and stable links", async () => {
-  await withWebTraceModule(async ({ HomePage }) => {
+  await withWebTraceModule(async ({ HomePage, CHROME_WEB_STORE_URL }) => {
     const html = renderToStaticMarkup(createElement(HomePage));
+    const hero = html.match(/<section class="hero"[\s\S]*?<\/section>/)?.[0];
+
+    assert.ok(hero);
+    assert.match(hero, /浮窗需要 1\.2\.0 或更高版本/);
+    assert.match(hero, /href="\/webtrace\/support\/#timer"/);
+    assert.ok(hero.includes(`href="${CHROME_WEB_STORE_URL}"`));
+    assert.match(hero, /src="[^"]*webtrace-timer\.png"/);
+    assert.match(hero, /fetchPriority="high"/i);
+    assert.doesNotMatch(hero, /已上架|loading="lazy"/);
 
     assert.equal(html.match(/<h1\b/g)?.length, 1);
     assert.match(html, /<h1[^>]*>WebTrace<\/h1>/);
     assert.match(html, /class="[^"]*privacy-callout[^"]*"/);
     assert.match(html, /全部仅保存在本机/);
     assert.match(html, /class="[^"]*steps-grid[^"]*"/);
-    assert.match(html, /src="[^"]*webtrace-timer\.png"/);
-    assert.match(html, /1\.2\.0/);
+    assert.match(html, /href="\/webtrace\/support\/#reports"/);
     assert.match(html, /浮窗位置/);
     assert.match(html, /不保存拖动轨迹/);
     assert.match(html, /src="[^"]*webtrace-dashboard\.png"/);
@@ -63,6 +71,12 @@ test("WebTrace support renders timing, ordering, deletion, and contact help", as
     assert.match(html, /离开目标网站，再从其他网站重新进入/);
     assert.match(html, /设备未锁屏/);
     assert.match(html, /鼠标长按网站/);
+    assert.match(html, /id="timer"/);
+    assert.match(html, /chrome:\/\/extensions/);
+    assert.match(html, /1\.1\.0.*没有浮窗/);
+    assert.match(html, /移到另一个 Chrome 窗口.*同一次访问/);
+    assert.match(html, /最小化.*暂停.*无需刷新/);
+    assert.match(html, /id="reports"/);
     assert.match(html, /本次/);
     assert.match(html, /午夜/);
     assert.match(html, /全屏/);

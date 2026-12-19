@@ -107,27 +107,31 @@ export const HomePage = () => (
         <div className="hero-copy">
           <p className="eyebrow">{homeContent.eyebrow}</p>
           <h1 id="webtrace-title">{APP_NAME}</h1>
-          <p className="hero-headline">{homeContent.headline}</p>
+          <p className="hero-headline">{homeContent.headline.map(part => <span key={part}>{part}</span>)}</p>
           <p className="hero-lead">{homeContent.lead}</p>
+          <p className="version-note">
+            浮窗需要 1.2.0 或更高版本。<a href={`${SUPPORT_PATH}/#timer`}>如何查看版本？</a>
+          </p>
           <div className="hero-actions">
             <a className="primary-link" href={CHROME_WEB_STORE_URL}>从 Chrome 应用商店安装</a>
-            <a className="text-link" href={SUPPORT_PATH}>使用方法</a>
-            <a className="text-link" href={PRIVACY_PATH}>阅读隐私政策 <span aria-hidden="true">↗</span></a>
+            <div className="hero-links">
+              <a className="text-link" href={SUPPORT_PATH}>使用方法</a>
+              <a className="text-link" href={PRIVACY_PATH}>阅读隐私政策 <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </div>
-        <figure className="dashboard-frame">
-          <div className="dashboard-toolbar" aria-hidden="true">
+        <figure className="preview-frame">
+          <figcaption className="preview-toolbar">
             <span /><span /><span />
-            <strong>LOCAL / PRIVATE</strong>
-          </div>
+            <strong>可拖动的网页计时浮窗 · 合成演示数据</strong>
+          </figcaption>
           <img
-            src={dashboardImage}
+            src={timerImage}
             width={1280}
             height={800}
             fetchPriority="high"
-            alt="WebTrace 分析页，展示合成网站数据、14 天双线趋势和按周浏览按钮"
+            alt="示例文章右上角的 WebTrace 浮窗：今日 1 小时 10 分 5 秒，本次 5 秒"
           />
-          <figcaption>真实扩展界面 · 纯合成演示数据</figcaption>
         </figure>
       </section>
 
@@ -156,23 +160,23 @@ export const HomePage = () => (
         </div>
       </section>
 
-      <section className="content-section timer-section" aria-labelledby="timer-title">
+      <section className="content-section reports-section" aria-labelledby="reports-title">
         <div className="section-heading">
-          <p className="section-kicker">网页计时浮窗 · 1.2.0 起</p>
-          <h2 id="timer-title">{homeContent.timer.title.map(part => <span key={part}>{part}</span>)}</h2>
-          <p>{homeContent.timer.description}</p>
-          <p>{homeContent.timer.position}</p>
-          <a className="text-link" href={`${SUPPORT_PATH}/#timer`}>了解计时规则与版本要求</a>
+          <p className="section-kicker">14 天双线趋势</p>
+          <h2 id="reports-title">{homeContent.reports.title.map(part => <span key={part}>{part}</span>)}</h2>
+          <p>{homeContent.reports.description}</p>
+          <p>{homeContent.reports.details}</p>
+          <a className="text-link" href={`${SUPPORT_PATH}/#reports`}>了解趋势和访问明细</a>
         </div>
         <figure>
           <img
-            src={timerImage}
+            src={dashboardImage}
             width={1280}
             height={800}
             loading="lazy"
-            alt="示例文章右上角的 WebTrace 浮窗：今日 1 小时 10 分 5 秒，本次 5 秒"
+            alt="WebTrace 分析页，展示合成网站数据、14 天双线趋势和按周浏览按钮"
           />
-          <figcaption>示例网页上的实际浮窗 · 合成数据 · 功能以安装版本为准</figcaption>
+          <figcaption>WebTrace 分析页 · 合成演示数据</figcaption>
         </figure>
       </section>
 
