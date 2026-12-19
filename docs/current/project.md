@@ -1,6 +1,6 @@
 # 项目与组件
 
-`zhangrh.shop` 是个人主页与独立项目的公开代码仓库，包含五个 Vite 前端和一个 Node/Express 后端。WebTrace 官网源码已补充 1.2.0 计时浮窗与位置偏好说明；2026-12-19 核验商店公开版本仍为 1.1.0。官网实际部署验证见[部署与生产边界](./deployment.md)。ShotMarker 1.3 的使用说明于 2026-09-29 发布，隐私说明最近于 2026-10-27 更新。
+`zhangrh.shop` 是个人主页与独立项目的公开代码仓库，包含五个 Vite 前端和一个 Node/Express 后端。WebTrace 官网已发布 1.2.0 计时浮窗与位置偏好说明；2026-12-19 核验商店公开版本仍为 1.1.0。官网实际部署验证见[部署与生产边界](./deployment.md)。ShotMarker 1.3 的使用说明于 2026-09-29 发布，隐私说明最近于 2026-10-27 更新。
 
 ## 当前范围（实现事实）
 
@@ -21,7 +21,7 @@
 ## WebTrace 公开内容（实现事实）
 
 - 首页与支持页链接原[Chrome 应用商店条目](https://chromewebstore.google.com/detail/webtrace/efpighgeknabppbmfjpkfmebmnmckpgj)。计时浮窗标注为 1.2.0 起提供，以实际安装版本为准；支持页说明跨午夜、同站子标签、刷新、拖动、全屏与删除行为，并保留从旧版 TimeTracker 升级需重新配置网站的提示。
-- 2026-12-19 线上核验时，三个公开页面可访问，官网政策仍为 2026-09-29 的版本。新版文案及配图仅完成本地验证，未据此认定已经部署。
+- 2026-12-19，[首页](https://zhangrh.shop/webtrace/)、[支持页](https://zhangrh.shop/webtrace/support/)与[中英隐私政策](https://zhangrh.shop/webtrace/privacy/)已同步浮窗说明及位置偏好的处理边界。已核对三个入口和五个静态资源，见[发布记录](../archive/2026-12/2026-12-19-webtrace-1-2-release.md)。
 - 从公开仓库 revision `0c83897` 起，`/webtrace/`、`/webtrace/support/` 和 `/webtrace/privacy/` 分别提供产品与使用说明、问题排查和中英双语隐私政策；未知产品内路径在 SPA 内显示 WebTrace 自己的 404。无尾斜杠的支持和隐私地址由生产服务器规范化到对应目录地址。
 - 首页说明 WebTrace 记录已配置网站的名称、可注册主域名、打开与结束时间、有效观看区间和时长。用户拖动浮窗时临时处理指针坐标，只保留每站选定的靠边方向及距离，不保存拖动轨迹。数据留在本机当前 Chrome 配置文件中，不上传、不出售、不用于广告或与第三方共享。
 - 隐私政策说明用途、`chrome.storage.local`、`chrome.storage.session`、IndexedDB、默认长期保留、按网站永久删除历史、卸载删除、权限理由和 Chrome Web Store Limited Use 规则；完整 URL 只在内存中用于解析主机名，不持久化路径、查询或页面内容。
