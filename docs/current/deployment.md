@@ -53,7 +53,7 @@ Track 的容器内读取路径见 [Backend](./backend.md)，文件模型和查�
 
 ## 外部状态（带日期事实）
 
-- 2026-12-22，依次从 `d557d8f` 发布[热量笔记官网](https://zhangrh.shop/calorienote/)和 Hub。官网、[首页精选](https://zhangrh.shop/hub/)与[全部作品](https://zhangrh.shop/hub/products)三个入口及八个静态资源均返回 HTTP 200，内容与发布产物逐字节一致。本次只发布网站，不涉及 App Store 提交。见[发布记录](../archive/2026-12/2026-12-22-calorienote-intro-release.md)。
+- 2026-12-22，依次从 `d557d8f` 发布[热量笔记官网](https://zhangrh.shop/calorienote/)和 Hub。官网、[首页精选](https://zhangrh.shop/hub/)与[全部作品](https://zhangrh.shop/hub/products)三个入口及八个静态资源均返回 HTTP 200，内容与发布产物逐字节一致。同日 17:43 从 `5cf29b4` 仅追加发布 Hub，桌面和手机视口均确认热量笔记在两处排第一。本次只发布网站，不涉及 App Store 提交。见[发布记录](../archive/2026-12/2026-12-22-calorienote-intro-release.md)。
 
 - 2026-12-22，WebTrace 前端 `472985a` 的三页和五个静态资源已上线并与生产构建逐字节一致。官网注明「今日打开」需要 1.3.0，不代表该扩展版本已在商店公开。见[发布记录](../archive/2026-12/2026-12-22-webtrace-1-3-release.md)。
 
