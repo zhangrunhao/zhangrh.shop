@@ -40,7 +40,9 @@ test("WebTrace home renders one product heading, real screenshot, and stable lin
     const hero = html.match(/<section class="hero"[\s\S]*?<\/section>/)?.[0];
 
     assert.ok(hero);
-    assert.match(hero, /浮窗需要 1\.2\.0 或更高版本/);
+    assert.match(hero, /时长浮窗需要 1\.2\.0/);
+    assert.match(hero, /“今日打开”需要 1\.3\.0/);
+    assert.match(hero, /alt="[^"]*今日打开 4 次"/);
     assert.match(hero, /href="\/webtrace\/support\/#timer"/);
     assert.ok(hero.includes(`href="${CHROME_WEB_STORE_URL}"`));
     assert.match(hero, /src="[^"]*webtrace-timer\.png"/);
@@ -74,6 +76,8 @@ test("WebTrace support renders timing, ordering, deletion, and contact help", as
     assert.match(html, /id="timer"/);
     assert.match(html, /chrome:\/\/extensions/);
     assert.match(html, /1\.1\.0.*没有浮窗/);
+    assert.match(html, /1\.3\.0 起.*今日打开.*今日概览/);
+    assert.match(html, /跨午夜.*0 次/);
     assert.match(html, /移到另一个 Chrome 窗口.*同一次访问/);
     assert.match(html, /最小化.*暂停.*无需刷新/);
     assert.match(html, /id="reports"/);
@@ -98,7 +102,7 @@ test("WebTrace privacy renders equivalent English and Chinese policy sections", 
     assert.match(html, /全部仅保存在你设备的当前 Chrome 配置文件中/);
     assert.match(html, /Chrome Web Store User Data Policy/);
     assert.match(html, /Limited Use requirements/);
-    assert.match(html, /Last updated: 2026-12-19/);
+    assert.match(html, /Last updated: 2026-12-22/);
     assert.match(html, /浮窗位置/);
     assert.match(html, /pointer coordinates/);
   });

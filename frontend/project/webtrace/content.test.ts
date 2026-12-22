@@ -23,8 +23,8 @@ test("WebTrace publishes stable brand, contact, route, and date constants", () =
   assert.equal(SUPPORT_PATH, "/webtrace/support");
   assert.equal(PRIVACY_PATH, "/webtrace/privacy");
   assert.equal(EFFECTIVE_DATE, "September 3, 2026");
-  assert.equal(LAST_UPDATED, "2026-12-19");
-  assert.equal(SUPPORT_LAST_UPDATED, "2026-12-19");
+  assert.equal(LAST_UPDATED, "2026-12-22");
+  assert.equal(SUPPORT_LAST_UPDATED, "2026-12-22");
 });
 
 test("WebTrace content matches the implemented local data boundary", () => {
@@ -66,7 +66,9 @@ test("the timer disclosure covers scope, position storage and deletion in both l
     "saved timer positions", "does not save the drag path", "does not delete its position preference",
   ]) assert.ok(policy.includes(phrase), phrase);
   assert.doesNotMatch(policy, /不读取页面 DOM|不读取 DOM|does not read the page DOM/);
-  assert.doesNotMatch(allText, /1\.2\.0 已上架/);
+  assert.match(policy, /Starting with version 1\.3\.0.*same visit records as the analysis page/);
+  assert.match(policy, /从 1\.3\.0 起，浮窗还使用与分析页相同的访问记录，显示该网站今天的打开次数/);
+  assert.doesNotMatch(allText, /1\.3\.0 已上架/);
 });
 
 test("WebTrace content explains real behavior without inventing unavailable features", () => {

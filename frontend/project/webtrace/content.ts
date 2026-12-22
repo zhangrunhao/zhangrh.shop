@@ -6,8 +6,8 @@ export const PRIVACY_PATH = "/webtrace/privacy";
 export const ZHANGRH_SHOP_URL = "https://zhangrh.shop/hub/";
 export const CHROME_WEB_STORE_URL = "https://chromewebstore.google.com/detail/webtrace/efpighgeknabppbmfjpkfmebmnmckpgj";
 export const EFFECTIVE_DATE = "September 3, 2026";
-export const LAST_UPDATED = "2026-12-19";
-export const SUPPORT_LAST_UPDATED = "2026-12-19";
+export const LAST_UPDATED = "2026-12-22";
+export const SUPPORT_LAST_UPDATED = "2026-12-22";
 
 export type ContentBlock =
   | { kind: "paragraph"; text: string; className?: string }
@@ -46,10 +46,10 @@ export type ContentPage = {
 
 export const homeContent = {
   title: "WebTrace - 网站时间追踪器",
-  description: "WebTrace 在本机统计网站打开次数和有效观看时长。1.2.0 起，可拖动的网页浮窗显示今日和本次时长。分析页提供可按周回看的 14 天双线趋势和访问明细。",
+  description: "WebTrace 在本机统计网站打开次数和有效观看时长。1.2.0 起，网页浮窗显示今日和本次时长；1.3.0 起，还显示今日打开次数。分析页提供可按周回看的 14 天双线趋势和访问明细。",
   eyebrow: "Chrome 扩展 · 仅在本机记录",
-  headline: ["今天看了多久？", "这次呢？"],
-  lead: "只统计你添加的网站。浮窗每秒更新：“今日”累计本站的有效观看时长，午夜归零；“本次”只算这次访问，切到别处暂停，回来继续。",
+  headline: ["今天打开几次？", "看了多久？"],
+  lead: "只统计你添加的网站。网页浮窗显示今天累计看了多久、这次看了多久，以及今天打开了几次。切到别处时计时暂停，回来后继续。",
   reports: {
     title: ["打开次数多，", "看得也更久吗？"],
     description: "在同一张图上，绿色实线表示打开次数，棕色虚线表示有效观看时长。默认显示最近 14 天，点击“前一周”可以回看更早的记录。",
@@ -92,7 +92,7 @@ export const homeContent = {
     retention: "访问记录和浮窗位置默认长期保留。按网站删除历史后，网站配置和浮窗位置仍会保留。再次拖动可覆盖原位置，卸载扩展会移除扩展本地数据。",
   },
   features: [
-    "今日打开次数与有效使用时长",
+    "浮窗显示本站今日打开次数，与分析页一致（1.3.0 起）",
     "拖动计时浮窗，按网站记住位置（1.2.0 起）",
     "打开次数与有效时长同图展示，每屏 14 天",
     "每次前后移动一周，一键回到最新",
@@ -173,10 +173,12 @@ export const supportPage: ContentPage = {
             "在 Chrome 地址栏输入 chrome://extensions，找到 WebTrace，点击“详情”查看已安装的版本。1.1.0 可以查看分析页，但没有浮窗。浮窗需要 1.2.0 或更高版本。",
             "请允许 WebTrace 访问该网站。更新扩展后请刷新原有网页；刚添加的网站需要从站外重新进入，浮窗默认显示在右上角。",
             "“今日”是本站当天所有访问的有效时长，按本地午夜归零。“本次”按一次访问累计，即使跨过午夜也不清零。",
-            "刷新或在同一网站内跳转不会重置“本次”。从当前访问继承的子标签共享这次时长；独立进入网站则另计一次。",
+            "1.3.0 起，第三行“今日打开”显示本站当天的总打开次数，与分析页的“今日概览”一致。刷新或在站内跳转不会增加次数。",
+            "跨午夜继续浏览不会新增一次打开，所以即使今天已经看了几分钟，也可能显示“0 次”。",
+            "从当前访问继承的子标签共享“本次”时长；独立进入网站则另计一次。两种标签看到的都是本站当天的总次数。",
             "把标签页移到另一个 Chrome 窗口，仍算同一次访问。窗口最小化或切到后台时暂停，回到前台查看这个标签页时继续计时，无需刷新。",
             "按住浮窗拖动即可调整位置。每个网站单独记忆，子域名共享位置。其他同站标签页再次激活时会使用新位置。",
-            "浮窗按秒显示，后台每 4 秒确认一次，和分析页可能暂差几秒。部分原生全屏播放器不能显示浮窗，仍按有效观看条件计时，退出全屏后恢复显示。",
+            "时长按秒显示，后台每 4 秒确认一次。其他标签新增的打开次数会在下次更新时同步。部分原生全屏播放器不能显示浮窗，仍按有效观看条件计时，退出全屏后恢复显示。",
           ],
         },
       ],
@@ -205,7 +207,7 @@ export const supportPage: ContentPage = {
       blocks: [
         {
           kind: "paragraph",
-          text: "在“管理网站”中选择“删除历史”并再次确认，会永久删除该网站的全部访问记录且无法撤销。删除历史会保留网站配置并继续统计，也会保留浮窗位置。当前浮窗消失，下一次有效进入会从零开始记录。",
+          text: "在“管理网站”中选择“删除历史”并再次确认，会永久删除该网站的全部访问记录且无法撤销。删除历史会保留网站配置并继续统计，也会保留浮窗位置。当前浮窗消失，下一次有效进入时长从零开始，打开次数从 1 次开始。",
         },
       ],
     },
@@ -320,12 +322,12 @@ export const privacyPage: ContentPage = {
         },
         {
           kind: "paragraph",
-          text: "The on-page timer shows today's and the current visit's active viewing duration for that website. The position preference is used only to restore the timer layout.",
+          text: "The on-page timer shows active viewing time for today and for the current visit. Starting with version 1.3.0, it also shows how many times you opened that website today, using the same visit records as the analysis page. The position preference is used only to restore the timer layout.",
         },
         {
           kind: "paragraph",
           className: "language-block",
-          text: "网页浮窗仅展示当前网站今日和本次访问的有效观看时长，位置偏好只用于恢复浮窗布局。",
+          text: "网页浮窗展示当前网站今日和本次访问的有效观看时长。从 1.3.0 起，浮窗还使用与分析页相同的访问记录，显示该网站今天的打开次数。位置偏好只用于恢复浮窗布局。",
         },
       ],
     },

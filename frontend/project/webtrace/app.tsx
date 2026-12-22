@@ -110,7 +110,7 @@ export const HomePage = () => (
           <p className="hero-headline">{homeContent.headline.map(part => <span key={part}>{part}</span>)}</p>
           <p className="hero-lead">{homeContent.lead}</p>
           <p className="version-note">
-            浮窗需要 1.2.0 或更高版本。<a href={`${SUPPORT_PATH}/#timer`}>如何查看版本？</a>
+            时长浮窗需要 1.2.0 或更高版本，“今日打开”需要 1.3.0 或更高版本。<a href={`${SUPPORT_PATH}/#timer`}>如何查看版本？</a>
           </p>
           <div className="hero-actions">
             <a className="primary-link" href={CHROME_WEB_STORE_URL}>从 Chrome 应用商店安装</a>
@@ -130,7 +130,7 @@ export const HomePage = () => (
             width={1280}
             height={800}
             fetchPriority="high"
-            alt="示例文章右上角的 WebTrace 浮窗：今日 1 小时 10 分 5 秒，本次 5 秒"
+            alt="示例文章右上角的 WebTrace 浮窗：今日 1 小时 10 分 5 秒，本次 5 秒，今日打开 4 次"
           />
         </figure>
       </section>

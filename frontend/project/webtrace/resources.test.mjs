@@ -21,7 +21,7 @@ test("WebTrace default metadata and resources are local", async () => {
   assert.match(html, /<html lang="zh-CN">/);
   assert.match(html, /<title>WebTrace - 网站时间追踪器<\/title>/);
   assert.equal(html.match(/name="description"\s+content="([^"]+)"/)?.[1], homeContent.description);
-  assert.match(homeContent.description, /1\.2\.0 起.*网页浮窗.*14 天双线趋势/);
+  assert.match(homeContent.description, /1\.2\.0 起.*网页浮窗.*1\.3\.0 起.*今日打开次数.*14 天双线趋势/);
   assert.match(html, /rel="icon"[^>]*href="\.\/assets\/icon-128\.png"/);
   assert.doesNotMatch(html, /<(?:script|link|img)\b[^>]*(?:src|href)="https?:\/\//i);
 });
