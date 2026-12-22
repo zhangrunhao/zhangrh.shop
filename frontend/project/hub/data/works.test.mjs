@@ -26,9 +26,9 @@ test("works data uses the Hub work contract", () => {
   assert.deepEqual(
     works.map((work) => work.id),
     [
+      "20261222_calorienote",
       "20260517_shotmarker",
       "20260903_webtrace",
-      "20261222_calorienote",
       "20260729_cardgame",
     ],
   );
@@ -47,6 +47,16 @@ test("works data uses the Hub work contract", () => {
   );
 
   assert.deepEqual(works[0], {
+    id: "20261222_calorienote",
+    name: "热量笔记",
+    summary:
+      "在 iPhone 上记饮食和体重。常吃的食物点一下就能再记一笔，热量可以稍后补。预计近期上架 App Store。",
+    link: "https://zhangrh.shop/calorienote/",
+    coverImage: "works/20261222_calorienote/cover.webp",
+    status: "developing",
+  });
+
+  assert.deepEqual(works[1], {
     id: "20260517_shotmarker",
     name: "ShotMarker",
     summary:
@@ -135,7 +145,7 @@ test("works data uses the Hub work contract", () => {
     );
   }
 
-  assert.deepEqual(works[1], {
+  assert.deepEqual(works[2], {
     id: "20260903_webtrace",
     name: "WebTrace",
     summary:
@@ -143,16 +153,6 @@ test("works data uses the Hub work contract", () => {
     link: "https://zhangrh.shop/webtrace/",
     coverImage: "works/20260903_webtrace/cover.webp",
     status: "active",
-  });
-
-  assert.deepEqual(works[2], {
-    id: "20261222_calorienote",
-    name: "热量笔记",
-    summary:
-      "在 iPhone 上记饮食和体重。常吃的食物点一下就能再记一笔，热量可以稍后补。预计近期上架 App Store。",
-    link: "https://zhangrh.shop/calorienote/",
-    coverImage: "works/20261222_calorienote/cover.webp",
-    status: "developing",
   });
 
   assert.deepEqual(works[3], {

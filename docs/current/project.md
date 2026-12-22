@@ -81,7 +81,7 @@
 - Hub 的 ShotMarker 作品卡表示完整产品，不以 Support 命名或只描述支持与隐私页面，并链接默认产品入口。
 - Hub 的 WebTrace 作品卡表示完整产品，文案聚焦本机统计、按周回看的 14 天双线趋势与访问明细，并链接默认产品入口 `/webtrace/`。
 - WebTrace 的稳定公开入口为 `/webtrace/`，支持和隐私政策固定保留在 `/webtrace/support` 与 `/webtrace/privacy`；官网不新增 Track 数据采集。
-- 热量笔记使用独立入口 `/calorienote/`。Hub 首页精选依次为 ShotMarker、WebTrace、热量笔记；全部作品在其后保留 CardGame。热量笔记在两处均标注「开发中」。
+- 热量笔记使用独立入口 `/calorienote/`。Hub 首页精选依次为热量笔记、ShotMarker、WebTrace；全部作品按相同顺序展示这三项，最后保留 CardGame。热量笔记在两处均标注「开发中」。
 
 详细入口见[根 README](../../README.md)。
 
