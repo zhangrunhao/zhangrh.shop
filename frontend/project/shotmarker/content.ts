@@ -1,12 +1,15 @@
 export const APP_NAME = "ShotMarker";
 export const CONTACT_EMAIL = "zhangrhweb@gmail.com";
+export const HOME_PATH = "/shotmarker/";
 export const SUPPORT_PATH = "/shotmarker/support";
 export const PRIVACY_PATH = "/shotmarker/privacy";
 export const HOW_TO_PATH = "/shotmarker/how-to";
+export const APP_STORE_URL = "https://apps.apple.com/us/app/shotmarker/id6765859836";
 export const ZHANGRH_SHOP_URL = "https://zhangrh.shop/hub/";
 export const EFFECTIVE_DATE = "August 19, 2026";
 export const LAST_UPDATED = "2026-10-27";
 export const DEVELOPER = "Rain / ShotMarker";
+export const DEFAULT_CLIP_SECONDS = { before: 9, after: 4 } as const;
 export const VERSION_NOTICE = "以下介绍适用于 ShotMarker 1.3；具体可用版本以 App Store 为准。";
 export const UPGRADE_NOTICE_ZH = "升级到 1.3 后首次启动，会清理 iPhone 和 Apple Watch 中 ShotMarker 的旧训练与打点、集锦任务、片段确认、App 内视频副本和成片、待同步数据、缓存、日志及设置，不提供自动迁移。请在升级前将需要保留的成片保存到系统相册。系统照片库、HealthKit 数据和 App 外导出文件不受影响；此后创建的新数据正常保留。";
 export const UPGRADE_NOTICE_EN = "On first launch after upgrading to 1.3, ShotMarker clears old local training records and markers, highlight tasks, clip reviews, in-app video copies and highlights, pending sync data, caches, logs, and settings on iPhone and Apple Watch. There is no automatic migration. Before updating, save any highlights you want to keep to Photos. Your system photo library, HealthKit data, and files exported outside the app are not affected. New data is retained on subsequent launches.";
@@ -72,10 +75,15 @@ export type ShotMarkerPage = {
   sections: ContentSection[];
 };
 
+export const homePage = {
+  title: "ShotMarker · 篮球训练集锦",
+  description: "训练时照常录像，用 Apple Watch 标记想回看的投篮。练完球，在 iPhone 上选好视频，ShotMarker 就能按时间找出这些片段，帮你剪成集锦。",
+};
+
 export const howToPage: ShotMarkerPage = {
   title: "ShotMarker 使用说明",
   description: "ShotMarker 1.3：Apple Watch 训练打点，iPhone 逐片段预览和调整，保存可继续编辑的集锦任务。",
-  muted: "Apple Watch + iPhone · 1.3 使用说明",
+  muted: "ShotMarker 1.3 · Apple Watch + iPhone",
   summary: "记下好球，逐段调整，留下自己的训练集锦。",
   summaryZh: "手表打点 → 选择训练视频 → 审核片段并生成。任务可以保存，之后继续编辑。",
   sections: [
@@ -138,7 +146,7 @@ export const howToPage: ShotMarkerPage = {
           kind: "list",
           items: [
             "视频要对得上训练时间，应用会按时间自动匹配打点。",
-            "默认保留打点前 9 秒、打点后 4 秒，剪辑范围可以调整。",
+            `默认保留打点前 ${DEFAULT_CLIP_SECONDS.before} 秒、打点后 ${DEFAULT_CLIP_SECONDS.after} 秒，剪辑范围可以调整。`,
             "可以使用默认片段直接生成，也可以逐段调整起止时间、确认保留或排除。",
             "序数标识的位置、字号、文字与背景透明度都可以调整。",
             "任务保存后可随时继续编辑；修改期间保留旧成片，重新生成成功后再替换。",

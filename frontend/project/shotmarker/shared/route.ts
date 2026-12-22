@@ -1,4 +1,5 @@
 export type Route =
+  | { name: "home" }
   | { name: "support" }
   | { name: "privacy" }
   | { name: "how-to" }
@@ -38,13 +39,16 @@ export const withBase = (path: string) => {
 export const resolveRoute = (pathname: string): Route => {
   const path = normalizePath(pathname);
 
+  if (path === "/") {
+    return { name: "home" };
+  }
   if (path === "/support") {
     return { name: "support" };
   }
   if (path === "/privacy") {
     return { name: "privacy" };
   }
-  if (path === "/" || path === "/how-to") {
+  if (path === "/how-to") {
     return { name: "how-to" };
   }
 

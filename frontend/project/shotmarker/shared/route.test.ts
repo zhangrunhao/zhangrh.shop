@@ -4,9 +4,10 @@ import { resolveRoute } from "./route";
 
 const OLD_PROJECT_SLUG = "shot" + "maker";
 
-test("resolveRoute maps ShotMarker root URLs to how-to", () => {
-  assert.deepEqual(resolveRoute("/shotmarker/"), { name: "how-to" });
-  assert.deepEqual(resolveRoute("/"), { name: "how-to" });
+test("resolveRoute maps ShotMarker root URLs to the product introduction", () => {
+  assert.deepEqual(resolveRoute("/shotmarker/"), { name: "home" });
+  assert.deepEqual(resolveRoute("/shotmarker"), { name: "home" });
+  assert.deepEqual(resolveRoute("/"), { name: "home" });
 });
 
 test("resolveRoute maps ShotMarker support URLs to support", () => {
@@ -21,6 +22,7 @@ test("resolveRoute maps ShotMarker privacy URLs to privacy", () => {
 
 test("resolveRoute maps ShotMarker how-to URLs to how-to", () => {
   assert.deepEqual(resolveRoute("/shotmarker/how-to"), { name: "how-to" });
+  assert.deepEqual(resolveRoute("/shotmarker/how-to/"), { name: "how-to" });
   assert.deepEqual(resolveRoute("/how-to"), { name: "how-to" });
 });
 

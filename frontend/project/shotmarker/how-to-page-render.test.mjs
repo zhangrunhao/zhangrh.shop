@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
+import { homePage, howToPage } from "./content.ts";
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const configFile = path.join(currentDir, "vite.config.ts");
@@ -15,17 +16,16 @@ const configFile = path.join(currentDir, "vite.config.ts");
 const escapeRegExp = (value) =>
   value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-test("default HTML metadata describes the How-to page", async () => {
+test("default HTML metadata describes the product, not the guide", async () => {
   const html = await readFile(new URL("./index.html", import.meta.url), "utf8");
 
-  assert.match(html, /<title>ShotMarker 使用说明<\/title>/);
-  assert.match(
-    html,
-    /name="description"\s+content="ShotMarker 1\.3：Apple Watch 训练打点，iPhone 逐片段预览和调整，保存可继续编辑的集锦任务。"/,
-  );
+  assert.notEqual(homePage.title, howToPage.title);
+  assert.notEqual(homePage.description, howToPage.description);
+  assert.ok(html.includes(`<title>${homePage.title}</title>`));
+  assert.match(html, new RegExp(`name="description"\\s+content="${escapeRegExp(homePage.description)}"`));
 });
 
-test("How-to page renders the confirmed related links", async () => {
+test("ShotMarker renders a separate product introduction and how-to page", async () => {
   const cacheDir = await mkdtemp(
     path.join(os.tmpdir(), "shotmarker-how-to-render-test-"),
   );
@@ -47,10 +47,19 @@ test("How-to page renders the confirmed related links", async () => {
       },
     });
 
-    const { HowToPage } = await server.ssrLoadModule("/app.tsx");
+    const { Site } = await server.ssrLoadModule("/app.tsx");
     const { HOW_TO_RELATED_LINKS } = await server.ssrLoadModule("/content.ts");
+    const render = (pathname) => renderToStaticMarkup(createElement(Site, { pathname }));
+    const home = render("/shotmarker/");
 
-    assert.equal(typeof HowToPage, "function");
+    assert.match(home, /aria-current="page">项目介绍/);
+    assert.match(home, /href="\/shotmarker\/how-to">查看使用说明/);
+    assert.match(home, /Apple Watch.*iPhone/);
+    assert.match(home, /集锦示例/);
+    assert.match(home, /已选 3 段 · 39 秒/);
+    assert.match(home, /不提供自动迁移/);
+    assert.doesNotMatch(home, /how-to-step|只记住这三步|iphone-highlight-ready/);
+
     assert.deepEqual(HOW_TO_RELATED_LINKS, [
       {
         title: "ShotMarker Support",
@@ -69,8 +78,11 @@ test("How-to page renders the confirmed related links", async () => {
       },
     ]);
 
-    const html = renderToStaticMarkup(createElement(HowToPage));
+    const html = render("/shotmarker/how-to");
 
+    assert.match(html, /aria-current="page">使用说明/);
+    assert.match(html, /href="\/shotmarker\/">项目介绍/);
+    assert.doesNotMatch(html, /集锦示例|home-hero/);
     assert.match(html, /<h2 id="how-to-related-links-title">相关链接<\/h2>/);
     assert.match(html, /升级到 1.3 前，请先保存需要保留的成片/);
     assert.match(html, /不提供自动迁移/);
@@ -94,7 +106,7 @@ test("How-to page renders the confirmed related links", async () => {
     for (const link of HOW_TO_RELATED_LINKS) {
       const anchor = html.match(
         new RegExp(
-          `<a[^>]*href="${escapeRegExp(link.href)}"[^>]*>[\\s\\S]*?<\\/a>`,
+          `<a class="how-to-related-link" href="${escapeRegExp(link.href)}"[^>]*>[\\s\\S]*?<\\/a>`,
         ),
       )?.[0];
 

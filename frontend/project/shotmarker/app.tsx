@@ -1,18 +1,25 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   APP_NAME,
   CONTACT_EMAIL,
   DEVELOPER,
+  HOME_PATH,
+  homePage,
+  HOW_TO_PATH,
   HOW_TO_RELATED_LINKS,
   howToPage,
   LAST_UPDATED,
+  PRIVACY_PATH,
   privacyPage,
+  SUPPORT_PATH,
   supportPage,
   VERSION_NOTICE,
   type ContentBlock,
   type ShotMarkerPage,
 } from "./content";
-import { resolveRoute, withBase } from "./shared/route";
+import { HomePage } from "./home";
+import { resolveRoute, withBase, type Route } from "./shared/route";
+import appIcon from "./assets/home/icon.png";
 import appleWatchImage from "./assets/how-to/apple-watch-49mm.jpg";
 import highlightGenerateImage from "./assets/how-to/iphone-highlight-generate.png";
 import completedHighlightJobImage from "./assets/how-to/iphone-highlight-job-completed.png";
@@ -30,6 +37,31 @@ const usePathname = () => {
 
   return pathname;
 };
+
+const siteLinks = [
+  { name: "home", href: HOME_PATH, label: "项目介绍" },
+  { name: "how-to", href: HOW_TO_PATH, label: "使用说明" },
+  { name: "support", href: SUPPORT_PATH, label: "支持" },
+  { name: "privacy", href: PRIVACY_PATH, label: "隐私政策" },
+] as const;
+
+const SiteHeader = ({ current }: { current: Route["name"] }) => (
+  <header className="site-header">
+    <a className="skip-link" href="#main-content">跳到正文</a>
+    <a className="site-brand" href={HOME_PATH}>
+      <img src={appIcon} width="36" height="36" alt="" />
+      {APP_NAME}
+    </a>
+    <nav aria-label={APP_NAME}>
+      {siteLinks.map(({ name, href, label }) => (
+        <a key={name} href={href} aria-current={current === name ? "page" : undefined}>
+          {label}
+        </a>
+      ))}
+    </nav>
+    <span className="sr-only" lang="en">Support contact: {CONTACT_EMAIL}</span>
+  </header>
+);
 
 const EmailLink = ({ email }: { email: string }) => (
   <a href={`mailto:${email}`}>{email}</a>
@@ -74,7 +106,7 @@ const Block = ({ block }: { block: ContentBlock }) => {
 };
 
 const ContentPage = ({ page }: { page: ShotMarkerPage }) => (
-  <main>
+  <main id="main-content" className="document-page">
     <header>
       <h1>{page.title}</h1>
       {page.muted ? <p className="muted">{page.muted}</p> : null}
@@ -125,12 +157,12 @@ const stepVisuals = [
 ] as const;
 
 export const HowToPage = () => (
-  <main className="how-to-page">
+  <main id="main-content" className="how-to-page">
     <section className="how-to-hero" aria-labelledby="how-to-title">
       <div className="how-to-hero-inner">
         <div className="how-to-copy">
           {howToPage.muted ? <p className="how-to-eyebrow">{howToPage.muted}</p> : null}
-          <h1 id="how-to-title">{APP_NAME}</h1>
+          <h1 id="how-to-title">使用说明</h1>
           {howToPage.summary ? <p>{howToPage.summary}</p> : null}
           <div className="how-to-flow" aria-label="使用流程">
             {HOW_TO_STEPS.map((step) => (
@@ -220,7 +252,7 @@ export const HowToPage = () => (
 );
 
 const NotFoundPage = () => (
-  <main>
+  <main id="main-content" className="document-page">
     <section>
       <h1>Page not found</h1>
       <p>The requested {APP_NAME} page does not exist.</p>
@@ -231,24 +263,20 @@ const NotFoundPage = () => (
   </main>
 );
 
-export const App = () => {
-  const pathname = usePathname();
-  const route = useMemo(() => resolveRoute(pathname), [pathname]);
+const metadata = {
+  home: homePage,
+  "how-to": howToPage,
+  support: supportPage,
+  privacy: privacyPage,
+  "not-found": { title: `${APP_NAME} - Page Not Found`, description: supportPage.description },
+};
+
+export const Site = ({ pathname }: { pathname: string }) => {
+  const route = resolveRoute(pathname);
 
   useEffect(() => {
-    const titleMap = {
-      support: supportPage.title,
-      privacy: privacyPage.title,
-      "how-to": howToPage.title,
-      "not-found": `${APP_NAME} - Page Not Found`,
-    } as const;
-    document.title = titleMap[route.name];
-    const description =
-      route.name === "privacy"
-        ? privacyPage.description
-        : route.name === "how-to"
-          ? howToPage.description
-          : supportPage.description;
+    const { title, description } = metadata[route.name];
+    document.title = title;
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute("content", description);
@@ -256,11 +284,14 @@ export const App = () => {
 
   return (
     <>
+      <SiteHeader current={route.name} />
+      {route.name === "home" ? <HomePage /> : null}
       {route.name === "support" ? <ContentPage page={supportPage} /> : null}
       {route.name === "privacy" ? <ContentPage page={privacyPage} /> : null}
       {route.name === "how-to" ? <HowToPage /> : null}
       {route.name === "not-found" ? <NotFoundPage /> : null}
-      <span className="sr-only">Support contact: {CONTACT_EMAIL}</span>
     </>
   );
 };
+
+export const App = () => <Site pathname={usePathname()} />;

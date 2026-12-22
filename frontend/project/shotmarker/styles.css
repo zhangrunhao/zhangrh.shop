@@ -6,6 +6,9 @@
   --card: #ffffff;
   --border: #d9dde5;
   --link: #0b57d0;
+  --site-width: 72rem;
+  --site-gutter: clamp(1.25rem, 5vw, 4rem);
+  --accent: #007a67;
   background: var(--bg);
   color: var(--fg);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -16,7 +19,8 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not(:has(.home-page, .how-to-page)) {
+    --accent: #6de1c7;
     --bg: #101114;
     --fg: #f2f4f8;
     --muted: #b3bac6;
@@ -45,9 +49,7 @@ main {
   padding: 32px 18px 48px;
 }
 
-header,
-section,
-footer {
+.document-page > :is(header, section, footer) {
   margin-bottom: 16px;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -126,6 +128,96 @@ a {
   padding: 0;
 }
 
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  padding-inline: max(var(--site-gutter), (100% - var(--site-width)) / 2);
+  background: var(--card);
+  border-bottom: 1px solid #879ba32e;
+}
+
+.site-header a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-end: 100%;
+  z-index: 2;
+  background: var(--card);
+  padding-inline: 1rem;
+}
+
+.skip-link:focus {
+  inset-block: 1rem auto;
+}
+
+.site-brand {
+  gap: 0.625rem;
+  padding-block: 1rem;
+  font-size: 1.375rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.site-brand img {
+  border-radius: 24%;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: stretch;
+  gap: 0 clamp(1.25rem, 3vw, 2.75rem);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.site-header nav a:is(:hover, [aria-current]) {
+  color: var(--accent);
+}
+
+.site-header nav a[aria-current] {
+  font-weight: 700;
+  text-decoration: underline 2px;
+  text-underline-offset: 0.625rem;
+}
+
+.site-header a:focus-visible,
+.home-page :focus-visible,
+.home-footer a:focus-visible {
+  outline: 3px solid #1471ce;
+  outline-offset: 3px;
+}
+
+@media (max-width: 38rem) {
+  .site-brand {
+    padding-block: 0.8rem 0.125rem;
+    font-size: 1.1875rem;
+  }
+
+  .site-brand img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .site-header nav {
+    width: 100%;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    padding-bottom: 0.25rem;
+  }
+}
+
 .how-to-page {
   width: 100%;
   max-width: none;
@@ -135,14 +227,6 @@ a {
   background: #f5f5f7;
   color: #111111;
   line-height: 1.35;
-}
-
-.how-to-page section {
-  margin-bottom: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  padding: 0;
 }
 
 .how-to-page img {
