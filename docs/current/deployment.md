@@ -1,6 +1,6 @@
 # 部署与生产边界
 
-本文同时记录公开部署契约和仓库发布实现。ShotMarker 于 2026-12-22 发布独立项目介绍，WebTrace 于 2026-12-22 发布官网更新，Hub 与 Analytics 于 2026-12-18 发布；Backend 与 Track 接收格式的上次发布记录为 2026-10-27。实际服务器、网络、证书和生产配置由私有台账维护。
+本文同时记录公开部署契约和仓库发布实现。热量笔记、Hub、ShotMarker 与 WebTrace 于 2026-12-22 发布，Analytics 于 2026-12-18 发布；Backend 与 Track 接收格式的上次发布记录为 2026-10-27。实际服务器、网络、证书和生产配置由私有台账维护。
 
 ## 公开拓扑（有效决定）
 
@@ -11,7 +11,7 @@
 | `/shotmarker/` | ShotMarker HTML |
 | `/analytics/` | Analytics HTML |
 | `/webtrace/` | WebTrace HTML；同一 SPA 提供 `/support` 与 `/privacy` 子路由 |
-| `/calorienote/` | 热量笔记独立产品介绍页；公网可用性未验证 |
+| `/calorienote/` | 热量笔记独立产品介绍页 |
 | `/track` | Nginx 接收 Track 并返回 `204` |
 | `/api/track/trend` | Backend Track 趋势查询 |
 | `/api/track/shotmarker` | Backend ShotMarker 步骤查询 |
@@ -52,6 +52,8 @@ Track 的容器内读取路径见 [Backend](./backend.md)，文件模型和查�
 用户于 2026-10-27 明确授权提交、合并 main 及发布。网站已按 Backend、Nginx 扩展接收格式、Analytics/ShotMarker 页面顺序完成发布；App 的上传、审核和端到端状态由 ShotMarker 仓库维护。旧四字段保留，不回填、不清空。Nginx 示例及合并位置见[接收说明](../../backend/examples/track-nginx.md)；它不替代具体生产配置。真实渠道的新 App 上报尚未验收，历史记录仍归未知。
 
 ## 外部状态（带日期事实）
+
+- 2026-12-22，依次从 `d557d8f` 发布[热量笔记官网](https://zhangrh.shop/calorienote/)和 Hub。官网、[首页精选](https://zhangrh.shop/hub/)与[全部作品](https://zhangrh.shop/hub/products)三个入口及八个静态资源均返回 HTTP 200，内容与发布产物逐字节一致。本次只发布网站，不涉及 App Store 提交。见[发布记录](../archive/2026-12/2026-12-22-calorienote-intro-release.md)。
 
 - 2026-12-22，WebTrace 前端 `472985a` 的三页和五个静态资源已上线并与生产构建逐字节一致。官网注明「今日打开」需要 1.3.0，不代表该扩展版本已在商店公开。见[发布记录](../archive/2026-12/2026-12-22-webtrace-1-3-release.md)。
 

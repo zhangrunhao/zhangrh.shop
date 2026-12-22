@@ -4,13 +4,14 @@
 
 ## 在线入口
 
-以下地址是公开入口；可用性未在 2026-08-19 的文档迁移任务中重新验证。
+以下为公开入口，发布与验证记录见[部署与生产边界](./docs/current/deployment.md#外部状态带日期事实)。
 
 - [Hub](https://zhangrh.shop/hub/)：个人主页、作品、[Skills](https://zhangrh.shop/hub/skills) 与文章入口。
 - [Cardgame](https://zhangrh.shop/cardgame/)：抽 5 选 3 的回合制卡牌 Demo。
 - [ShotMarker](https://zhangrh.shop/shotmarker/)：ShotMarker 产品介绍与帮助页面。
 - [Analytics](https://zhangrh.shop/analytics/)：按项目、事件和时间范围查看每日 PV/UV 趋势。
 - [WebTrace](https://zhangrh.shop/webtrace/)：本地优先的网站时间追踪器、使用支持与隐私说明。
+- [热量笔记](https://zhangrh.shop/calorienote/)：iPhone 饮食记录应用介绍与上架预告。
 
 ## 组件职责
 
