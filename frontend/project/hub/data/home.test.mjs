@@ -19,7 +19,7 @@ test("home data matches the Hub landing page brief", () => {
   assert.deepEqual(data.featuredWorkIds, [
     "20260517_shotmarker",
     "20260903_webtrace",
-    "20260729_cardgame",
+    "20261222_calorienote",
   ]);
   assert.equal(new Set(data.featuredWorkIds).size, data.featuredWorkIds.length);
 

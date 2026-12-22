@@ -99,7 +99,7 @@ test("migrated work consumers do not import the legacy Product contract", () => 
   }
 });
 
-test("works data keeps active products before the paused CardGame", () => {
+test("works data keeps active and developing works before the paused CardGame", () => {
   const works = readJson("data/works.json");
 
   assert.deepEqual(
@@ -107,8 +107,13 @@ test("works data keeps active products before the paused CardGame", () => {
     [
       "20260517_shotmarker",
       "20260903_webtrace",
+      "20261222_calorienote",
       "20260729_cardgame",
     ],
+  );
+  assert.deepEqual(
+    works.map((work) => work.name),
+    ["ShotMarker", "WebTrace", "热量笔记", "CardGame"],
   );
   assert.equal(hubFileExists("data/articles.json"), false);
 });

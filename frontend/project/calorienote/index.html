@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>热量笔记 · iPhone 饮食记录（开发中）</title>
+    <meta
+      name="description"
+      content="热量笔记是一款开发中的 iPhone 饮食记录应用。记录每天的饮食和体重，快速复用常吃的食物，回看自己的热量变化。预计近期上架 App Store。"
+    />
+    <link rel="icon" type="image/png" href="./assets/icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <div class="hero">
+        <header>
+          <div class="brand">
+            <img src="./assets/icon.png" width="256" height="256" alt="" />
+            <h1>热量笔记</h1>
+          </div>
+          <p class="tagline">先记下来，慢慢养成习惯。</p>
+          <p class="intro">记录每天的饮食和体重，快速复用常吃的食物，回看自己的热量变化。</p>
+          <p class="release">正在开发中 · 预计近期上架 App Store</p>
+        </header>
+
+        <figure>
+          <div class="phone">
+            <div class="status-bar" aria-hidden="true">
+              9:41
+              <svg width="53" height="12" viewBox="0 0 53 12" fill="currentColor">
+                <path d="M0 10V7h3v3zm4 0V5h3v5zm4 0V3h3v7zm4 0V1h3v9z" />
+                <path d="M18 4q7-7 14 0l-1.4 1.4q-5.6-5.4-11.2 0zm2.5 2.5q4.5-4.5 9 0L28 8q-3-3-6 0zM23 9q2-2 4 0l-2 2z" />
+                <rect x="35" y="1.5" width="16" height="9" rx="2" stroke="currentColor" fill="none" />
+                <rect x="36.5" y="3" width="13" height="6" rx="1" />
+                <path d="M52 4v4q2-2 0-4" />
+              </svg>
+            </div>
+            <div class="day">
+              <strong>今天</strong> 5月16日 周六
+              <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="currentColor">
+                <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5" fill="none" />
+                <circle cx="6" cy="10" r="1.3" />
+                <circle cx="10" cy="10" r="1.3" />
+                <circle cx="14" cy="10" r="1.3" />
+              </svg>
+            </div>
+            <div class="summary">
+              <p class="plate">已知热量 <strong>450</strong> kcal</p>
+              <div>
+                <p class="missing">1 笔热量未填，未计入</p>
+                <p>目标 1,800 kcal</p>
+              </div>
+            </div>
+            <p class="weight">体重 <span><strong>62.5</strong> kg</span></p>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">饮食明细 <small>3 笔</small></th>
+                  <th scope="col">热量 (kcal)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">豆浆一杯</th>
+                  <td class="missing">未填</td>
+                </tr>
+                <tr style="--kcal: 320">
+                  <th scope="row">鸡蛋三明治</th>
+                  <td>320</td>
+                </tr>
+                <tr style="--kcal: 130">
+                  <th scope="row">香蕉一根</th>
+                  <td>130</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="entry-label" aria-hidden="true">＋ 记饮食</div>
+          </div>
+          <figcaption>开发中界面 · 示例数据</figcaption>
+        </figure>
+      </div>
+
+      <div class="features">
+        <section>
+          <svg aria-hidden="true" viewBox="0 0 48 48">
+            <path d="M12 17h24l-3 24H15z" fill="#ffdb82" stroke="none" />
+            <path d="m11 14 4 27h18l4-27M9 14h30v-4H9zM26 10l3-6h7M21 24c-6 8 4 11 7 5s-2-11-7-5Z" />
+          </svg>
+          <h2>先记吃了什么。</h2>
+          <p>早餐买了杯豆浆，不知道热量也可以先记「豆浆一杯」。明细显示「未填」，只合计已知热量，等查到再补上。</p>
+        </section>
+        <section>
+          <svg aria-hidden="true" viewBox="0 0 48 48">
+            <path d="M29 11V8a3 3 0 0 0-3-3H9a3 3 0 0 0-3 3v22a3 3 0 0 0 3 3h3" />
+            <rect x="12" y="11" width="23" height="28" rx="3" />
+            <path d="M18 18h11m-11 6h7" />
+            <circle cx="34" cy="34" r="10" fill="#ffdb82" />
+            <path d="M34 29v10m-5-5h10" />
+          </svg>
+          <h2>下次不用重打。</h2>
+          <p>补好热量后，第二天从常用或历史记录里点一下「＋」，就能再记一杯豆浆，不会改动前一天的记录。</p>
+        </section>
+        <section>
+          <svg aria-hidden="true" viewBox="0 0 48 48">
+            <path d="M6 17v-5a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v5Z" fill="#ffdb82" />
+            <path d="M6 17v20a4 4 0 0 0 4 4h28a4 4 0 0 0 4-4V17M15 5v6m18-6v6M14 25h3m5 0h3m5 0h3M14 33h3m5 0h3" />
+            <circle cx="32" cy="33" r="3" fill="#ffdb82" />
+          </svg>
+          <h2>回看吃了多少。</h2>
+          <p>餐盘圆环显示当天的热量汇总。你可以按日、周、月回看热量变化，也可以每天记下体重。</p>
+        </section>
+        <section>
+          <svg aria-hidden="true" viewBox="0 0 48 48">
+            <rect x="10" y="4" width="27" height="40" rx="5" />
+            <path d="M19 9h9m-8 30h7" />
+            <circle cx="24" cy="24" r="9" fill="#ffdb82" stroke="none" />
+            <path d="m19 24 4 4 7-8" />
+          </svg>
+          <h2>记录留在手机上。</h2>
+          <p>无需注册，就能在 iPhone 上离线记录。你可以手动备份，需要时再恢复记录。</p>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <a href="/hub/products"><span aria-hidden="true">← </span>返回作品列表</a>
+    </footer>
+  </body>
+</html>

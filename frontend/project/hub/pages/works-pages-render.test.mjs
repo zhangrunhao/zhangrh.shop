@@ -73,6 +73,10 @@ test("Hub work pages render the Work contract", async (t) => {
           label: "Active",
           classTokens: ["bg-emerald-50", "border-emerald-200", "text-emerald-700"],
         },
+        developing: {
+          label: "开发中",
+          classTokens: ["bg-blue-50", "border-blue-200", "text-blue-700"],
+        },
         paused: {
           label: "Paused",
           classTokens: ["bg-amber-50", "border-amber-200", "text-amber-700"],
@@ -107,6 +111,7 @@ test("Hub work pages render the Work contract", async (t) => {
         const card = cards[index];
         const statusLabels = {
           active: "Active",
+          developing: "开发中",
           paused: "Paused",
           archived: "Archived",
         };
@@ -146,6 +151,7 @@ test("Hub work pages render the Work contract", async (t) => {
       let previousLinkIndex = -1;
       const statusLabels = {
         active: "Active",
+        developing: "开发中",
         paused: "Paused",
         archived: "Archived",
       };

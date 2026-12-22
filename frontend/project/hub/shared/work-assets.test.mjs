@@ -41,6 +41,7 @@ test("Hub resolves work assets through Vite", async (t) => {
       const coverPaths = [
         "works/20260517_shotmarker/cover.webp",
         "works/20260903_webtrace/cover.webp",
+        "works/20261222_calorienote/cover.webp",
         "works/20260729_cardgame/cover.svg",
       ];
 

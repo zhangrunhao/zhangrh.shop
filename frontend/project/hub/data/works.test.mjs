@@ -12,6 +12,7 @@ const workIdPattern = /^\d{8}_[a-z0-9]+(?:_[a-z0-9]+)*$/;
 const expectedWorkLinks = {
   "20260517_shotmarker": "https://zhangrh.shop/shotmarker/",
   "20260903_webtrace": "https://zhangrh.shop/webtrace/",
+  "20261222_calorienote": "https://zhangrh.shop/calorienote/",
   "20260729_cardgame": "https://zhangrh.shop/cardgame/",
 };
 
@@ -27,6 +28,7 @@ test("works data uses the Hub work contract", () => {
     [
       "20260517_shotmarker",
       "20260903_webtrace",
+      "20261222_calorienote",
       "20260729_cardgame",
     ],
   );
@@ -40,6 +42,7 @@ test("works data uses the Hub work contract", () => {
       "20260517_shotmarker",
       "20260729_cardgame",
       "20260903_webtrace",
+      "20261222_calorienote",
     ],
   );
 
@@ -71,7 +74,7 @@ test("works data uses the Hub work contract", () => {
     assert.equal(workUrl.protocol, "https:");
     assert.equal(work.link, expectedWorkLinks[work.id]);
 
-    assert.match(work.status, /^(active|paused|archived)$/);
+    assert.match(work.status, /^(active|developing|paused|archived)$/);
     assert.doesNotMatch(work.coverImage, /^https?:\/\//);
     assert.doesNotMatch(work.coverImage, /\\/);
     assert.equal(path.posix.normalize(work.coverImage), work.coverImage);
@@ -143,6 +146,16 @@ test("works data uses the Hub work contract", () => {
   });
 
   assert.deepEqual(works[2], {
+    id: "20261222_calorienote",
+    name: "热量笔记",
+    summary:
+      "在 iPhone 上记饮食和体重。常吃的食物点一下就能再记一笔，热量可以稍后补。预计近期上架 App Store。",
+    link: "https://zhangrh.shop/calorienote/",
+    coverImage: "works/20261222_calorienote/cover.webp",
+    status: "developing",
+  });
+
+  assert.deepEqual(works[3], {
     id: "20260729_cardgame",
     name: "CardGame",
     summary: "策略卡牌对战 Demo，当前暂停维护，仍可体验。",

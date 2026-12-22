@@ -1,14 +1,15 @@
 # 项目与组件
 
-`zhangrh.shop` 是个人主页与独立项目的公开代码仓库，包含五个 Vite 前端和一个 Node/Express 后端。WebTrace 官网已同步 1.3.0 浮窗打开次数和中英隐私说明；2026-12-22 核验商店公开版本为 1.2.0，1.3.0 尚在审核。官网实际部署验证见[部署与生产边界](./deployment.md)。ShotMarker 于 2026-12-22 发布独立项目介绍，原使用说明保留在 `/shotmarker/how-to`，隐私说明最近于 2026-10-27 更新。
+`zhangrh.shop` 是个人主页与独立项目的公开代码仓库，包含六个 Vite 前端和一个 Node/Express 后端。WebTrace 官网已同步 1.3.0 浮窗打开次数和中英隐私说明；2026-12-22 核验商店公开版本为 1.2.0，1.3.0 尚在审核。官网实际部署验证见[部署与生产边界](./deployment.md)。ShotMarker 于 2026-12-22 发布独立项目介绍，原使用说明保留在 `/shotmarker/how-to`，隐私说明最近于 2026-10-27 更新。
 
 ## 当前范围（实现事实）
 
-- Hub：个人主页、作品列表、个人 Skills 和 Markdown 文章；ShotMarker 与 WebTrace 作品卡以产品名和产品用途介绍产品，并链接各自默认产品入口。
+- Hub：个人主页、作品列表、个人 Skills 和 Markdown 文章；ShotMarker、WebTrace 与热量笔记作品卡均介绍产品用途并链接各自的产品入口。
 - Cardgame：回合制卡牌 Demo；在 Hub 中标记为暂停维护，独立页面仍保留。
 - ShotMarker：产品介绍、帮助和隐私说明。
 - Analytics：按项目、事件、时间范围和 PV/UV 口径查看逐日趋势。
 - WebTrace：网站时间追踪器的产品介绍、使用支持和中英双语隐私政策。
+- 热量笔记：iPhone 饮食记录应用的产品介绍与上架预告。
 - Backend：Cardgame HTTP/WebSocket 服务和 Track 只读趋势、ShotMarker 步骤查询。
 
 ## Hub Skills（实现事实）
@@ -17,6 +18,11 @@
 - [Skills 配置](../../frontend/project/hub/shared/skills.ts)维护顺序、固定短名、Skill 标识、卡片问题和首页精选。`frontend/project/hub/content/skills/<slug>/index.md` 的一级标题为名称，首段为“背景”，后续段落为“如何解决”，支持行内代码。
 - 详情页仅在配置了 `sourceUrl` 时显示 GitHub 链接。六项均指向 [zhangrh-agent-skills](https://github.com/zhangrunhao/zhangrh-agent-skills/tree/main/skills) 下各自的公开目录，2026-12-18 逐项核验可访问。
 - 列表和每个详情页分别统计访问量，见 [Track 事件目录](./track.md#hub-与-cardgame)。
+
+## 热量笔记公开内容（实现事实）
+
+- [独立介绍页](../../frontend/project/calorienote/index.html)提供静态 HTML，禁用脚本也能阅读。首屏写明「正在开发中 · 预计近期上架 App Store」，不提供下载链接。该提示是发布计划，不代表已提交审核或上架。
+- 页面使用 App 图标和虚构的早餐记录，介绍先记后补、复用常用食物和历史记录、按日周月回看热量、记录体重、离线记录与手动备份恢复。示意中的未填热量不计入合计。网页不接收饮食或体重输入，不发送 Track 请求。
 
 ## WebTrace 公开内容（实现事实）
 
@@ -32,7 +38,7 @@
 - 首页沿用 128×128 品牌图标。仪表盘与网页浮窗两张截图均来自隔离配置中加载的真实 1.3.0 扩展，网站与历史均为合成数据。
 - 2026-12-22，WebTrace 发布提交 `472985a` 在 Node.js 24.7.0 下通过 `npm run check`（9 项自动化、198 项前端、25 项后端测试，lint、类型检查和五站构建）。隔离 Chromium 151.0.7922.34 在 1280×800 与 390×844 下核验本地及公网三页，版本、截图、商店链接和中英政策变更正确，无横向溢出或控制台错误、警告。
 - 2026-09-29 发布后，三个 WebTrace 页面、Hub 首页与作品列表及 9 个静态资源均返回 HTTP 200，内容与本地发布产物逐字节一致。隔离 Chromium `151.0.7922.34` 在 1280×800 与 390×844 视口验证新文案、政策更新日期、截图、标题与链接，无横向溢出、图片加载失败或控制台错误、警告；Hub 的 Track 请求在浏览器中拦截并模拟响应，未写入生产事件。发布范围见[部署与生产边界](./deployment.md)。
-- 从公开仓库 revision `83187cb` 起，Hub 首页精选与作品列表均展示 WebTrace `Active` 卡片，排在 ShotMarker 之后、暂停维护的 CardGame 之前，链接稳定产品入口 `/webtrace/`；封面复用 WebTrace 已确认的高清品牌宣传图，不含真实用户数据。
+- 从公开仓库 revision `83187cb` 起，Hub 首页精选与作品列表均展示 WebTrace `Active` 卡片，排在 ShotMarker 之后，链接稳定产品入口 `/webtrace/`；封面复用 WebTrace 已确认的高清品牌宣传图，不含真实用户数据。
 
 ## ShotMarker 公开内容（实现事实）
 
@@ -56,6 +62,7 @@
 | `frontend/project/shotmarker` | ShotMarker 产品页面 |
 | `frontend/project/analytics` | Track 趋势与 ShotMarker 来源/步骤页面 |
 | `frontend/project/webtrace` | WebTrace 产品、支持与隐私页面 |
+| `frontend/project/calorienote` | 热量笔记产品介绍页 |
 | `frontend/common` | 共用设备标识和埋点发送 |
 | `backend` | Cardgame 服务和 Track 只读聚合查询 |
 | `automation/publish` | 交互式启动与发布入口 |
@@ -74,6 +81,7 @@
 - Hub 的 ShotMarker 作品卡表示完整产品，不以 Support 命名或只描述支持与隐私页面，并链接默认产品入口。
 - Hub 的 WebTrace 作品卡表示完整产品，文案聚焦本机统计、按周回看的 14 天双线趋势与访问明细，并链接默认产品入口 `/webtrace/`。
 - WebTrace 的稳定公开入口为 `/webtrace/`，支持和隐私政策固定保留在 `/webtrace/support` 与 `/webtrace/privacy`；官网不新增 Track 数据采集。
+- 热量笔记使用独立入口 `/calorienote/`。Hub 首页精选依次为 ShotMarker、WebTrace、热量笔记；全部作品在其后保留 CardGame。热量笔记在两处均标注「开发中」。
 
 详细入口见[根 README](../../README.md)。
 

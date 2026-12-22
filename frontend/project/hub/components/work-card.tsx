@@ -4,12 +4,14 @@ import { Link } from "./link";
 
 const statusClassName: Record<WorkStatus, string> = {
   active: "bg-emerald-50 border-emerald-200 text-emerald-700",
+  developing: "bg-blue-50 border-blue-200 text-blue-700",
   paused: "bg-amber-50 border-amber-200 text-amber-700",
   archived: "bg-neutral-100 border-neutral-300 text-neutral-600",
 };
 
 const statusLabel: Record<WorkStatus, string> = {
   active: "Active",
+  developing: "开发中",
   paused: "Paused",
   archived: "Archived",
 };

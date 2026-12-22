@@ -23,13 +23,15 @@ npm --prefix backend ci
 # 根自动化、前端和后端测试
 npm test
 
-# 测试、前端 lint、TypeScript 检查和五个前端生产构建
+# 测试、前端 lint、TypeScript 检查和六个前端生产构建
 npm run check
 ```
 
-`npm test` 运行根自动化、前端和后端测试。`npm run check` 在测试后继续运行前端 lint、TypeScript 检查和 Hub、Cardgame、ShotMarker、Analytics、WebTrace 五个前端生产构建；Backend 当前没有 lint、类型检查或构建脚本。
+`npm test` 运行根自动化、前端和后端测试。`npm run check` 在测试后继续运行前端 lint、TypeScript 检查和 Hub、Cardgame、ShotMarker、Analytics、WebTrace、热量笔记六个前端生产构建；Backend 当前没有 lint、类型检查或构建脚本。
 
 ## 最近验证
+
+2026-12-22，新增热量笔记官网和 Hub 作品卡后，在 Node.js v24.7.0 下运行 `npm run check`，根自动化 9、前端 201、后端 25，共 235 项通过，前端 lint、类型检查和六站构建通过。隔离 Chromium 151.0.7922.34 在 390×844 与 1280×800 下用本地产物核对首页精选、全部作品和介绍页。两个入口均能在新标签页打开官网，可用键盘返回作品列表。禁用脚本仍能看到预告，未见横向溢出、图片加载失败或控制台错误。Hub 的统计请求已拦截；本次未发布，也未核验公网或商店状态。
 
 2026-10-27，Node.js v24.19.0 下 `npm run check` 通过：根自动化 9、前端 188、后端 25，共 222 项，0 失败；前端 lint、TypeScript 与五站生产构建通过。Analytics 定向 27 项通过，额外包含默认发现规则不执行的既有 `.test.tsx`；新增非 JSX 测试已使用 `.test.ts` 纳入默认检查。同日仅修正隐私页日志清理说明后，完整检查再次全部通过，ShotMarker 文案定向 10 项也通过。此次没有升级依赖或改全仓库测试发现规则。
 

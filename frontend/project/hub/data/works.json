@@ -16,6 +16,14 @@
     "status": "active"
   },
   {
+    "id": "20261222_calorienote",
+    "name": "热量笔记",
+    "summary": "在 iPhone 上记饮食和体重。常吃的食物点一下就能再记一笔，热量可以稍后补。预计近期上架 App Store。",
+    "link": "https://zhangrh.shop/calorienote/",
+    "coverImage": "works/20261222_calorienote/cover.webp",
+    "status": "developing"
+  },
+  {
     "id": "20260729_cardgame",
     "name": "CardGame",
     "summary": "策略卡牌对战 Demo，当前暂停维护，仍可体验。",

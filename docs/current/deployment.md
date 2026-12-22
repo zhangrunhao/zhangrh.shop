@@ -11,6 +11,7 @@
 | `/shotmarker/` | ShotMarker HTML |
 | `/analytics/` | Analytics HTML |
 | `/webtrace/` | WebTrace HTML；同一 SPA 提供 `/support` 与 `/privacy` 子路由 |
+| `/calorienote/` | 热量笔记独立产品介绍页；公网可用性未验证 |
 | `/track` | Nginx 接收 Track 并返回 `204` |
 | `/api/track/trend` | Backend Track 趋势查询 |
 | `/api/track/shotmarker` | Backend ShotMarker 步骤查询 |
@@ -30,7 +31,7 @@ Track 的容器内读取路径见 [Backend](./backend.md)，文件模型和查�
 
 ## 当前发布实现
 
-仓库脚本发布五个前端和一个 Backend：
+仓库脚本支持分别发布六个前端和一个 Backend：
 
 - 根 `npm run publish` 通过 [Automation](./automation.md) 选择目标。
 - 前端发布先拉取 Git、构建目标项目、上传 OSS 静态资源、改写 HTML 资源地址，再通过 SSH/rsync 发布 HTML。
