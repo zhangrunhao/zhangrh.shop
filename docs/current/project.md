@@ -10,7 +10,7 @@
 - Analytics：按项目、事件、时间范围和 PV/UV 口径查看逐日趋势。
 - WebTrace：网站时间追踪器的产品介绍、使用支持和中英双语隐私政策。
 - 热量笔记：iPhone 饮食记录应用的产品介绍与上架预告。
-- Backend：Cardgame HTTP/WebSocket 服务和 Track 只读趋势、ShotMarker 步骤查询。
+- Backend：Cardgame HTTP/WebSocket 服务、Track 只读趋势与 ShotMarker 步骤查询，以及[热量笔记自动备份](./backend.md#热量笔记自动备份)写入（仅本机验证，官网不调用）。
 
 ## Hub Skills（实现事实）
 
@@ -64,7 +64,7 @@
 | `frontend/project/webtrace` | WebTrace 产品、支持与隐私页面 |
 | `frontend/project/calorienote` | 热量笔记产品介绍页 |
 | `frontend/common` | 共用设备标识和埋点发送 |
-| `backend` | Cardgame 服务和 Track 只读聚合查询 |
+| `backend` | Cardgame 服务、Track 只读聚合查询和热量笔记备份写入 |
 | `automation/publish` | 交互式启动与发布入口 |
 
 前端与后端分别维护依赖和锁文件，不是 npm workspace。

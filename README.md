@@ -24,7 +24,7 @@
 | `frontend/project/webtrace` | WebTrace 产品介绍、支持与隐私政策 |
 | `frontend/project/calorienote` | [热量笔记](./docs/current/project.md#热量笔记公开内容实现事实) iPhone 应用介绍与上架预告 |
 | `frontend/common` | 前端项目共用的设备标识与埋点代码 |
-| `backend` | Cardgame HTTP/WebSocket 服务与 Track 只读趋势查询 |
+| `backend` | Cardgame HTTP/WebSocket、Track 只读查询和[热量笔记备份写入](./docs/current/backend.md#热量笔记自动备份)（未部署） |
 | `automation/publish` | 根目录的交互式启动与发布脚本；相关测试由根 `npm test` 和 `npm run check` 调用 |
 
 ## 本地准备

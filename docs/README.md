@@ -15,7 +15,7 @@
 
 ## 当前 Change
 
-当前没有进行中的 Change。
+- [热量笔记自动备份接口规格](./changes/2026-12-26-calorienote-backup-spec.md) · [实施与验收记录](./changes/2026-12-26-calorienote-backup-plan.md)：Backend 与 iOS 已接入 `POST /api/calorienote/v1/backups`。2026-12-27 使用存储替身完成本机上传和隔离恢复，未部署。Nginx、真实 OSS 与真机验收 CB06 待另行授权。
 
 ## 参考文档
 

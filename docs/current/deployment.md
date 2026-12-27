@@ -17,6 +17,8 @@
 | `/api/track/shotmarker` | Backend ShotMarker 步骤查询 |
 | `/api/cardgame/*` | Backend Cardgame HTTP/WebSocket |
 
+[热量笔记备份接口](./backend.md#热量笔记自动备份)只完成本机验证，不属于已发布入口。启用前须单独准备代理限制和存储权限；Backend 发布脚本不会配置这些条件。
+
 JS、CSS、图片等 `static` 构建产物的公开地址为 `https://static.zhangrh.shop/zhangrh-shop/<project>/static/`。
 
 ## 目录契约（有效决定）
