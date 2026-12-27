@@ -1,6 +1,6 @@
 # 部署与生产边界
 
-本文同时记录公开部署契约和仓库发布实现。热量笔记、Hub、ShotMarker 与 WebTrace 于 2026-12-22 发布，Analytics 于 2026-12-18 发布；Backend 与 Track 接收格式的上次发布记录为 2026-10-27。实际服务器、网络、证书和生产配置由私有台账维护。
+本文同时记录公开部署契约和仓库发布实现。热量笔记、Hub、ShotMarker 与 WebTrace 于 2026-12-22 发布，Analytics 于 2026-12-18 发布；Backend 于 2026-12-27 发布，Track 接收格式的上次发布记录为 2026-10-27。实际服务器、网络、证书和生产配置由私有台账维护。
 
 ## 公开拓扑（有效决定）
 
@@ -16,8 +16,7 @@
 | `/api/track/trend` | Backend Track 趋势查询 |
 | `/api/track/shotmarker` | Backend ShotMarker 步骤查询 |
 | `/api/cardgame/*` | Backend Cardgame HTTP/WebSocket |
-
-[热量笔记备份接口](./backend.md#热量笔记自动备份)只完成本机验证，不属于已发布入口。启用前须单独准备代理限制和存储权限；Backend 发布脚本不会配置这些条件。
+| `POST /api/calorienote/v1/backups` | [热量笔记备份](./backend.md#热量笔记自动备份)匿名新增，代理限制与存储权限不由 Backend 发布脚本设置 |
 
 JS、CSS、图片等 `static` 构建产物的公开地址为 `https://static.zhangrh.shop/zhangrh-shop/<project>/static/`。
 
@@ -54,6 +53,8 @@ Track 的容器内读取路径见 [Backend](./backend.md)，文件模型和查�
 用户于 2026-10-27 明确授权提交、合并 main 及发布。网站已按 Backend、Nginx 扩展接收格式、Analytics/ShotMarker 页面顺序完成发布；App 的上传、审核和端到端状态由 ShotMarker 仓库维护。旧四字段保留，不回填、不清空。Nginx 示例及合并位置见[接收说明](../../backend/examples/track-nginx.md)；它不替代具体生产配置。真实渠道的新 App 上报尚未验收，历史记录仍归未知。
 
 ## 外部状态（带日期事实）
+
+- 2026-12-27，部署 Backend 本地提交 `e137566`，运行中的四份变动文件核对一致。公网 Cardgame 健康与房间查询、两条 Track 查询、热量笔记官网均返回 `200`，WebSocket 连接与关闭正常。备份入口先临时关闭，获准后在受控范围验证真实 OSS 写入、大小边界、限流和匿名直连拒绝，再对公网开放。开放后无测试标记的无效 JSON 结构返回 `400`，GET/HEAD 为 `404`，OPTIONS 为 `204`。未发布前端或 App。见[备份部署进度](../changes/2026-12-26-calorienote-backup-plan.md#生产部署进度)。
 
 - 2026-12-22，依次从 `d557d8f` 发布[热量笔记官网](https://zhangrh.shop/calorienote/)和 Hub。官网、[首页精选](https://zhangrh.shop/hub/)与[全部作品](https://zhangrh.shop/hub/products)三个入口及八个静态资源均返回 HTTP 200，内容与发布产物逐字节一致。同日 17:43 从 `5cf29b4` 仅追加发布 Hub，桌面和手机视口均确认热量笔记在两处排第一。本次只发布网站，不涉及 App Store 提交。见[发布记录](../archive/2026-12/2026-12-22-calorienote-intro-release.md)。
 
