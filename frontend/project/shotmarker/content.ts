@@ -77,7 +77,7 @@ export type ShotMarkerPage = {
 
 export const homePage = {
   title: "ShotMarker · 篮球训练集锦",
-  description: "训练时照常录像，用 Apple Watch 标记想回看的投篮。练完球，在 iPhone 上选好视频，ShotMarker 就能按时间找出这些片段，帮你剪成集锦。",
+  description: "训练时用 Apple Watch 标记投篮时间。在 iPhone 上选好录像后，ShotMarker 会按标记时间截取片段，生成集锦。",
 };
 
 export const howToPage: ShotMarkerPage = {

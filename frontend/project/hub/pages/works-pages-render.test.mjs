@@ -121,6 +121,7 @@ test("Hub work pages render the Work contract", async (t) => {
           card,
           new RegExp(`<h2[^>]*>${escapeRegExp(work.name)}</h2>`),
         );
+        assert.ok(card.includes(`>${work.summary}</p>`));
         assert.ok(card.includes(`href="${work.link}"`));
         assert.ok(card.includes('target="_blank"'));
         assert.ok(card.includes('rel="noreferrer"'));
@@ -167,6 +168,9 @@ test("Hub work pages render the Work contract", async (t) => {
         assert.ok(closingAnchorIndex > linkIndex);
         assert.ok(
           html.slice(linkIndex, closingAnchorIndex).includes(work.name),
+        );
+        assert.ok(
+          html.slice(linkIndex, closingAnchorIndex).includes(`>${work.summary}</p>`),
         );
         assert.ok(
           html.slice(linkIndex, closingAnchorIndex).includes('target="_blank"'),

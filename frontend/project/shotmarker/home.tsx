@@ -19,7 +19,7 @@ const { before, after } = DEFAULT_CLIP_SECONDS;
 const clips = [
   { image: layup, label: "上篮" },
   { image: nightShot, label: "夜场投篮" },
-  { image: jumpShot, label: "迎着蓝天出手" },
+  { image: jumpShot, label: "跳投" },
 ];
 
 const ClipExample = () => {
@@ -52,7 +52,7 @@ const ClipExample = () => {
           </button>
         ))}
       </div>
-      <p>点选画面，试试保留或排除片段。</p>
+      <p>点击画面可保留或排除该片段。</p>
     </figure>
   );
 };
@@ -70,7 +70,7 @@ export const HomePage = () => (
               </svg>
               篮球训练集锦
             </p>
-            <h1>想看<span>那一球</span>，<br />不用翻整场。</h1>
+            <h1>Shot<span>Marker</span></h1>
             <p className="home-summary">{homePage.description}</p>
             <div className="home-actions">
               <a className="home-guide" href={HOW_TO_PATH}>
@@ -96,9 +96,9 @@ export const HomePage = () => (
 
       <section className="home-wrap home-example">
         <div>
-          <h2>等球进了再打点，<br />也来得及。</h2>
-          <p>ShotMarker 默认保留打点<strong>前 {before} 秒</strong>和<strong>后 {after} 秒</strong>的画面。回看时，接球、起跳和出手都在同一段里。</p>
-          <p>想复盘脚步，就把开头再往前挪。只想分享最漂亮的那记三分，就把其他片段去掉。</p>
+          <h2>选择和调整片段</h2>
+          <p>每个片段默认保留标记时间<strong>前 {before} 秒</strong>和<strong>后 {after} 秒</strong>的画面。</p>
+          <p>逐段预览时，可以调整起止时间，选择要保留的片段。</p>
         </div>
         <ClipExample />
       </section>
@@ -106,13 +106,13 @@ export const HomePage = () => (
       <div className="home-wrap home-details">
         <section>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M10 8l6 4-6 4z" /></svg>
-          <h2>给好球编个号</h2>
-          <p>给片段加上序号，把集锦保存到相册。和队友聊起「第 3 球」，大家都知道看哪段。</p>
+          <h2>保存集锦</h2>
+          <p>生成前可以给片段加上序号并调整样式。生成后可将集锦保存到系统相册。</p>
         </section>
         <section>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7.2M3 5v6h6m3-4v5l3.5 2" /></svg>
-          <h2>下次打开，接着剪</h2>
-          <p>重新打开保存的任务，就能继续调整片段。上一版成片会一直保留，直到新集锦生成成功。</p>
+          <h2>重新编辑集锦</h2>
+          <p>打开已保存的任务可继续调整片段。只有成功生成新集锦后，才会替换原成片。</p>
         </section>
         <section>
           <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3" /><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 4v3" /></svg>
@@ -122,8 +122,8 @@ export const HomePage = () => (
       </div>
 
       <aside className="home-wrap home-upgrade">
-        <strong>从 1.3 之前的版本升级？</strong>
-        首次启动会清理旧的 App 本地数据，不提供自动迁移。请先将要保留的成片保存到系统相册。
+        <strong>从 1.3 之前的版本升级：</strong>
+        请在升级前将需要保留的成片保存到系统相册。升级后首次启动会清理旧的 App 本地数据，不提供自动迁移。
       </aside>
     </main>
     <footer className="home-footer">

@@ -49,8 +49,7 @@ test("works data uses the Hub work contract", () => {
   assert.deepEqual(works[0], {
     id: "20261222_calorienote",
     name: "热量笔记",
-    summary:
-      "在 iPhone 上记饮食和体重。常吃的食物点一下就能再记一笔，热量可以稍后补。预计近期上架 App Store。",
+    summary: "在 iPhone 上记饮食和体重。",
     link: "https://zhangrh.shop/calorienote/",
     coverImage: "works/20261222_calorienote/cover.webp",
     status: "developing",
@@ -59,8 +58,7 @@ test("works data uses the Hub work contract", () => {
   assert.deepEqual(works[1], {
     id: "20260517_shotmarker",
     name: "ShotMarker",
-    summary:
-      "训练时用 Apple Watch 给精彩投篮打点，结束后在 iPhone 上把训练视频整理成集锦。",
+    summary: "用 Apple Watch 标记投篮，在 iPhone 上生成篮球训练集锦。",
     link: "https://zhangrh.shop/shotmarker/",
     coverImage: "works/20260517_shotmarker/cover.webp",
     status: "active",
@@ -148,8 +146,7 @@ test("works data uses the Hub work contract", () => {
   assert.deepEqual(works[2], {
     id: "20260903_webtrace",
     name: "WebTrace",
-    summary:
-      "已上架 Chrome 应用商店。在本机记录网站打开次数与有效时长，按周回看 14 天双线趋势和访问明细。",
+    summary: "在 Chrome 中统计指定网站的打开次数和浏览时长。",
     link: "https://zhangrh.shop/webtrace/",
     coverImage: "works/20260903_webtrace/cover.webp",
     status: "active",
@@ -158,7 +155,7 @@ test("works data uses the Hub work contract", () => {
   assert.deepEqual(works[3], {
     id: "20260729_cardgame",
     name: "CardGame",
-    summary: "策略卡牌对战 Demo，当前暂停维护，仍可体验。",
+    summary: "支持双人和人机对战的回合制卡牌游戏 Demo。",
     link: "https://zhangrh.shop/cardgame/",
     coverImage: "works/20260729_cardgame/cover.svg",
     status: "paused",

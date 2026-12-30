@@ -40,6 +40,7 @@ test("WebTrace home renders one product heading, real screenshot, and stable lin
     const hero = html.match(/<section class="hero"[\s\S]*?<\/section>/)?.[0];
 
     assert.ok(hero);
+    assert.match(hero, /网页浮窗显示当天的打开次数、累计浏览时长和本次浏览时长/);
     assert.match(hero, /时长浮窗需要 1\.2\.0/);
     assert.match(hero, /“今日打开”需要 1\.3\.0/);
     assert.match(hero, /alt="[^"]*今日打开 4 次"/);
@@ -52,8 +53,9 @@ test("WebTrace home renders one product heading, real screenshot, and stable lin
     assert.equal(html.match(/<h1\b/g)?.length, 1);
     assert.match(html, /<h1[^>]*>WebTrace<\/h1>/);
     assert.match(html, /class="[^"]*privacy-callout[^"]*"/);
-    assert.match(html, /全部仅保存在本机/);
+    assert.match(html, /数据仅保存在本机/);
     assert.match(html, /class="[^"]*steps-grid[^"]*"/);
+    assert.match(html, /最近 14 天.*绿色实线表示打开次数，棕色虚线表示浏览时长.*按周翻页.*每次访问/);
     assert.match(html, /href="\/webtrace\/support\/#reports"/);
     assert.match(html, /浮窗位置/);
     assert.match(html, /不保存拖动轨迹/);

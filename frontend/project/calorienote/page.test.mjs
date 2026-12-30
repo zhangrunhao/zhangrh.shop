@@ -15,9 +15,9 @@ test('初始 HTML 说明开发状态，只链接回作品列表', () => {
   assert.match(html, /<title>热量笔记 · iPhone 饮食记录（开发中）<\/title>/)
   assert.match(html, /name="description"\s+content="热量笔记[^"<>]*开发中[^"<>]*"/)
   assert.match(html, /<h1[^>]*>热量笔记<\/h1>/)
-  const intro = html.split('<body')[1]?.split('<figure')[0] ?? ''
-  assert.ok(intro.includes('先记下来，慢慢养成习惯。'))
-  assert.ok(intro.includes('记录每天的饮食和体重，快速复用常吃的食物，回看自己的热量变化。'))
+  const intro = html.split('<body')[1]?.split('<figure')[0].replace(/<[^>]+>/g, '') ?? ''
+  assert.ok(intro.includes('在 iPhone 上记饮食和体重。'))
+  assert.ok(html.includes('未填的记录不计入当天的热量总和'))
   assert.ok(intro.includes('正在开发中 · 预计近期上架 App Store'))
   assert.deepEqual([...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]), ['/hub/products'])
   assert.doesNotMatch(html, /<(?:script|button|form|input)\b|已上架|立即下载|apps\.apple\.com/i)

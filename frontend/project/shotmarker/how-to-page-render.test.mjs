@@ -54,10 +54,11 @@ test("ShotMarker renders a separate product introduction and how-to page", async
 
     assert.match(home, /aria-current="page">项目介绍/);
     assert.match(home, /href="\/shotmarker\/how-to">查看使用说明/);
-    assert.match(home, /Apple Watch.*iPhone/);
+    assert.match(home.replace(/<\/?span>/g, ""), /<h1>ShotMarker<\/h1>/);
+    assert.match(home, /Apple Watch 标记投篮时间.*iPhone 上选好录像.*按标记时间截取片段/);
     assert.match(home, /集锦示例/);
     assert.match(home, /已选 3 段 · 39 秒/);
-    assert.match(home, /不提供自动迁移/);
+    assert.match(home, /从 1\.3 之前的版本升级.*升级前.*保存到系统相册.*清理旧的 App 本地数据，不提供自动迁移/);
     assert.doesNotMatch(home, /how-to-step|只记住这三步|iphone-highlight-ready/);
 
     assert.deepEqual(HOW_TO_RELATED_LINKS, [

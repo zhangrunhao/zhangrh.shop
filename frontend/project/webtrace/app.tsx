@@ -107,10 +107,10 @@ export const HomePage = () => (
         <div className="hero-copy">
           <p className="eyebrow">{homeContent.eyebrow}</p>
           <h1 id="webtrace-title">{APP_NAME}</h1>
-          <p className="hero-headline">{homeContent.headline.map(part => <span key={part}>{part}</span>)}</p>
+          <p className="hero-headline">{homeContent.headline}</p>
           <p className="hero-lead">{homeContent.lead}</p>
           <p className="version-note">
-            时长浮窗需要 1.2.0 或更高版本，“今日打开”需要 1.3.0 或更高版本。<a href={`${SUPPORT_PATH}/#timer`}>如何查看版本？</a>
+            时长浮窗需要 1.2.0 或更高版本，“今日打开”需要 1.3.0 或更高版本。<a href={`${SUPPORT_PATH}/#timer`}>查看版本说明</a>
           </p>
           <div className="hero-actions">
             <a className="primary-link" href={CHROME_WEB_STORE_URL}>从 Chrome 应用商店安装</a>
@@ -123,7 +123,7 @@ export const HomePage = () => (
         <figure className="preview-frame">
           <figcaption className="preview-toolbar">
             <span /><span /><span />
-            <strong>可拖动的网页计时浮窗 · 合成演示数据</strong>
+            <strong>网页计时浮窗 · 示例数据</strong>
           </figcaption>
           <img
             src={timerImage}
@@ -138,7 +138,6 @@ export const HomePage = () => (
       <section className="privacy-callout" aria-labelledby="privacy-callout-title">
         <div className="privacy-badge" aria-hidden="true">LOCAL<br />ONLY</div>
         <div>
-          <p className="section-kicker">Privacy by design</p>
           <h2 id="privacy-callout-title">{homeContent.privacyCallout.title}</h2>
           <p>{homeContent.privacyCallout.text}</p>
         </div>
@@ -146,8 +145,7 @@ export const HomePage = () => (
 
       <section className="content-section" aria-labelledby="steps-title">
         <div className="section-heading">
-          <p className="section-kicker">01 / 使用</p>
-          <h2 id="steps-title">三步开始记录</h2>
+          <h2 id="steps-title">使用方法</h2>
         </div>
         <div className="steps-grid">
           {homeContent.steps.map((step, index) => (
@@ -162,11 +160,10 @@ export const HomePage = () => (
 
       <section className="content-section reports-section" aria-labelledby="reports-title">
         <div className="section-heading">
-          <p className="section-kicker">14 天双线趋势</p>
-          <h2 id="reports-title">{homeContent.reports.title.map(part => <span key={part}>{part}</span>)}</h2>
+          <h2 id="reports-title">{homeContent.reports.title}</h2>
           <p>{homeContent.reports.description}</p>
           <p>{homeContent.reports.details}</p>
-          <a className="text-link" href={`${SUPPORT_PATH}/#reports`}>了解趋势和访问明细</a>
+          <a className="text-link" href={`${SUPPORT_PATH}/#reports`}>查看图表操作说明</a>
         </div>
         <figure>
           <img
@@ -176,14 +173,13 @@ export const HomePage = () => (
             loading="lazy"
             alt="WebTrace 分析页，展示合成网站数据、14 天双线趋势和按周浏览按钮"
           />
-          <figcaption>WebTrace 分析页 · 合成演示数据</figcaption>
+          <figcaption>WebTrace 分析页 · 示例数据</figcaption>
         </figure>
       </section>
 
       <section className="content-section measurement-section" aria-labelledby="measurement-title">
         <div className="section-heading">
-          <p className="section-kicker">02 / 口径</p>
-          <h2 id="measurement-title">只计算真正的进入与观看</h2>
+          <h2 id="measurement-title">统计规则</h2>
         </div>
         <div className="measurement-grid">
           <article>
@@ -193,7 +189,7 @@ export const HomePage = () => (
           </article>
           <article>
             <span className="metric-mark">◷</span>
-            <h3>有效时长</h3>
+            <h3>浏览时长</h3>
             <p>{homeContent.measurement[1]}</p>
           </article>
         </div>
@@ -201,8 +197,7 @@ export const HomePage = () => (
 
       <section className="content-section data-section" aria-labelledby="data-title">
         <div className="section-heading">
-          <p className="section-kicker">03 / 数据</p>
-          <h2 id="data-title">记录边界清清楚楚</h2>
+          <h2 id="data-title">数据记录与删除</h2>
         </div>
         <div className="data-boundary">
           <article>
@@ -217,22 +212,9 @@ export const HomePage = () => (
         <p className="retention-note">{homeContent.dataBoundary.retention}</p>
       </section>
 
-      <section className="content-section" aria-labelledby="features-title">
-        <div className="section-heading">
-          <p className="section-kicker">04 / 功能</p>
-          <h2 id="features-title">浏览时看时长，回顾时看趋势</h2>
-        </div>
-        <div className="feature-grid">
-          {homeContent.features.map((feature) => (
-            <div key={feature}><span aria-hidden="true">●</span>{feature}</div>
-          ))}
-        </div>
-      </section>
-
       <section className="content-section related-section" aria-labelledby="related-title">
         <div className="section-heading">
-          <p className="section-kicker">05 / 更多</p>
-          <h2 id="related-title">需要的说明都在这里</h2>
+          <h2 id="related-title">相关链接</h2>
         </div>
         <div className="related-links">
           {homeContent.relatedLinks.map((link) => (

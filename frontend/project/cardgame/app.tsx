@@ -786,14 +786,14 @@ const App = () => {
         {isEntryRoute && (
           <section className="entry-wrap">
             <header className="entry-header">
-              <h1>Card Clash</h1>
-              <p className="entry-subtitle">策略卡牌对战游戏</p>
+              <h1>CardGame</h1>
+              <p className="entry-subtitle">回合制卡牌游戏 Demo</p>
               <div className="entry-tags">
-                <span>10回合制</span>
+                <span>双人或人机对战</span>
                 <span>•</span>
-                <span>3张牌对决</span>
+                <span>每局最多 10 回合</span>
                 <span>•</span>
-                <span>策略致胜</span>
+                <span>每回合抽 5 张牌，选 3 张按顺序出牌</span>
               </div>
             </header>
 
