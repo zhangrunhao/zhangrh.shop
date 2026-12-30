@@ -1,6 +1,6 @@
 # 部署与生产边界
 
-本文同时记录公开部署契约和仓库发布实现。热量笔记、Hub、ShotMarker 与 WebTrace 于 2026-12-22 发布，Analytics 于 2026-12-18 发布；Backend 于 2026-12-27 发布，Track 接收格式的上次发布记录为 2026-10-27。实际服务器、网络、证书和生产配置由私有台账维护。
+本文同时记录公开部署契约和仓库发布实现。热量笔记、ShotMarker、WebTrace、CardGame 与 Hub 于 2026-12-30 发布，Analytics 于 2026-12-18 发布；Backend 于 2026-12-27 发布，Track 接收格式的上次发布记录为 2026-10-27。实际服务器、网络、证书和生产配置由私有台账维护。
 
 ## 公开拓扑（有效决定）
 
@@ -53,6 +53,8 @@ Track 的容器内读取路径见 [Backend](./backend.md)，文件模型和查�
 用户于 2026-10-27 明确授权提交、合并 main 及发布。网站已按 Backend、Nginx 扩展接收格式、Analytics/ShotMarker 页面顺序完成发布；App 的上传、审核和端到端状态由 ShotMarker 仓库维护。旧四字段保留，不回填、不清空。Nginx 示例及合并位置见[接收说明](../../backend/examples/track-nginx.md)；它不替代具体生产配置。真实渠道的新 App 上报尚未验收，历史记录仍归未知。
 
 ## 外部状态（带日期事实）
+
+- 2026-12-30，从本地 `main` 提交 `89f9f95` 发布热量笔记、ShotMarker、WebTrace、CardGame 和 Hub。四张作品卡及对应页面的文案已更新，11 个页面入口和 29 个静态资源均返回 HTTP 200，与发布产物逐字节一致。见[发布记录](../archive/2026-12/2026-12-30-product-copy-release.md)。
 
 - 2026-12-27，部署 Backend 本地提交 `e137566`，运行中的四份变动文件核对一致。公网 Cardgame 健康与房间查询、两条 Track 查询、热量笔记官网均返回 `200`，WebSocket 连接与关闭正常。备份入口先临时关闭，获准后在受控范围验证真实 OSS 写入、大小边界、限流和匿名直连拒绝，再对公网开放。开放后无测试标记的无效 JSON 结构返回 `400`，GET/HEAD 为 `404`，OPTIONS 为 `204`。未发布前端或 App。见[备份部署进度](../changes/2026-12-26-calorienote-backup-plan.md#生产部署进度)。
 
